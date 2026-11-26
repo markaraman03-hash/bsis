@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eastern Mindoro College, Inc. | Bongabong, Oriental Mindoro</title>
+  
+  <!-- Editorial & Clean Academic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration: Classic Academic Navy, Warm Ivory & Brushed Antique Gold -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            emc: {
+              navy: '#0A192F',
+              navyDeep: '#061020',
+              royal: '#152C52',
+              gold: '#C59B27',
+              goldDark: '#9A7414',
+              goldSoft: '#F4EBD0',
+              ivory: '#FAF8F5',
+              stone: '#F1EDE4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      overflow-x: hidden;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    /* Subtle Editorial Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Refined Academic Card Hover */
+    .academic-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .academic-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -14px rgba(10, 25, 47, 0.14);
+    }
+
+    /* Photo Zoom on Hover */
+    .photo-frame img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .academic-card:hover .photo-frame img,
+    .tour-card:hover .photo-frame img {
+      transform: scale(1.04);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0A192F;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-emc-ivory text-slate-800 dark:bg-emc-navyDeep dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-emc-gold selection:text-emc-navy">
+
+  <!-- ========================================================= -->
+  <!-- ADMIN EDITING MODE FLOATING BAR (VISIBLE WHEN LOGGED IN)  -->
+  <!-- ========================================================= -->
+  <div id="adminBanner" class="hidden sticky top-0 z-50 bg-emc-navy text-white border-b-2 border-emc-gold shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emc-gold text-emc-navy font-bold">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+        </span>
+        <span class="text-xs sm:text-sm font-semibold tracking-wide">
+          Admin Editing Mode Active — <span class="text-emc-goldSoft font-normal">Click any "Edit" badge on the Logo, Spotlight, Departments, Campus Tour, or Portals to customize.</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="confirmResetAll()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-600/80 text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset Site Defaults</span>
+        </button>
+        <button onclick="logoutAdmin()" class="px-3.5 py-1.5 rounded-lg bg-emc-gold text-emc-navy hover:bg-amber-400 text-xs font-bold transition flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Exit Admin Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Institutional Utility Bar -->
+  <div class="bg-emc-navy text-slate-300 text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center space-x-4">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emc-gold"></i>
+          Bagong Bayan II, Bongabong, Oriental Mindoro
+        </span>
+        <span class="hidden md:inline text-slate-600">|</span>
+        <span class="hidden md:flex items-center gap-1.5">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-emc-gold"></i>
+          admissions@emc.edu.ph • (043) 283-5120
+        </span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="#campus-tour" class="hover:text-emc-gold transition">Campus Tour</a>
+        <span class="text-slate-600">|</span>
+        <a href="#portals" class="hover:text-emc-gold transition">Student Portals</a>
+        <span class="text-slate-600">|</span>
+        <button id="topAdminBtn" onclick="handleAdminNavClick()" class="inline-flex items-center gap-1.5 text-emc-goldSoft hover:text-emc-gold font-semibold transition">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-emc-gold"></i>
+          <span id="topAdminBtnText">Admin Login</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-emc-ivory/95 dark:bg-emc-navy/95 backdrop-blur-md border-b border-slate-200/90 dark:border-white/10 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Editable School Crest & Identity -->
+        <div class="flex items-center gap-3.5 relative group">
+          <a href="#home" class="flex items-center gap-3.5">
+            <div id="navLogoContainer" class="w-12 h-12 rounded-xl bg-emc-navy border border-emc-gold/70 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+              <!-- Default Crest SVG or Uploaded Custom Logo -->
+            </div>
+            <div>
+              <span id="navSchoolTitle" class="block font-serif font-bold text-xl sm:text-2xl tracking-tight text-emc-navy dark:text-white leading-none">
+                Eastern Mindoro College, Inc.
+              </span>
+              <span id="navSchoolSubtitle" class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-emc-goldDark dark:text-emc-gold mt-1">
+                • Est. 1945
+              </span>
+            </div>
+          </a>
+
+          <!-- Admin Edit Logo Trigger -->
+          <button onclick="openLogoEditor()" class="admin-only hidden ml-1 px-2.5 py-1 rounded-lg bg-emc-gold text-emc-navy text-[11px] font-bold shadow hover:bg-amber-400 transition flex items-center gap-1" title="Change School Logo">
+            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+            <span>Edit Logo</span>
+          </button>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold">
+          <a href="#home" class="text-slate-700 dark:text-slate-200 hover:text-emc-goldDark dark:hover:text-emc-gold transition">Home</a>
+          <a href="#programs" class="text-slate-700 dark:text-slate-200 hover:text-emc-goldDark dark:hover:text-emc-gold transition">Departments</a>
+          <a href="#campus-tour" class="text-slate-700 dark:text-slate-200 hover:text-emc-goldDark dark:hover:text-emc-gold transition">Campus Tour</a>
+          <a href="#portals" class="text-slate-700 dark:text-slate-200 hover:text-emc-goldDark dark:hover:text-emc-gold transition">Portals Hub</a>
+          <a href="#admissions" class="text-slate-700 dark:text-slate-200 hover:text-emc-goldDark dark:hover:text-emc-gold transition">Admissions</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2.5">
+          <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl border border-slate-300/80 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-emc-gold hover:border-emc-gold transition">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+
+          <button onclick="openInquiryModal('General Admission')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emc-navy hover:bg-emc-royal text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm transition shadow-sm">
+            <span>Apply Online</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+
+          <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-emc-ivory dark:bg-emc-navy border-t border-slate-200 dark:border-white/10 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+      <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-emc-stone dark:hover:bg-slate-800">Home</a>
+      <a href="#programs" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-emc-stone dark:hover:bg-slate-800">Academic Departments</a>
+      <a href="#campus-tour" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-emc-stone dark:hover:bg-slate-800">Campus Tour & Facilities</a>
+      <a href="#portals" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-emc-stone dark:hover:bg-slate-800">Digital Portals Hub</a>
+      <a href="#admissions" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-emc-stone dark:hover:bg-slate-800">Admissions</a>
+      <div class="pt-2 flex gap-2">
+        <button onclick="closeMobileMenu(); openInquiryModal('General Admission')" class="flex-1 py-2.5 rounded-xl bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm">
+          Online Pre-Registration
+        </button>
+        <button onclick="closeMobileMenu(); handleAdminNavClick()" class="px-4 py-2.5 rounded-xl border border-emc-gold text-emc-goldDark dark:text-emc-gold font-bold text-sm">
+          Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notice Bar -->
+  <div class="bg-emc-stone dark:bg-slate-900 border-b border-slate-200/80 dark:border-white/10 py-2.5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-emc-navy dark:text-slate-200 font-medium">
+        <span class="px-2 py-0.5 rounded bg-emc-navy text-emc-gold font-bold uppercase tracking-wider text-[10px]">Admissions Notice</span>
+        <span>Enrollment for Academic Year 2026–2027 is ongoing for Elementary, JHS, SHS, and College Programs.</span>
+      </div>
+      <a href="#admissions" class="text-emc-goldDark dark:text-emc-gold font-bold hover:underline shrink-0">View Requirements →</a>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- EDITORIAL HERO SECTION                                    -->
+  <!-- ========================================================= -->
+  <section id="home" class="py-14 sm:py-20 lg:py-24 border-b border-slate-200/80 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        
+        <!-- Left Editorial Typography -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emc-goldDark dark:text-emc-gold">
+            <span class="w-8 h-[1.5px] bg-emc-gold"></span>
+            <span>Bongabong, Oriental Mindoro • Since 1945</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-emc-navy dark:text-white leading-[1.12] tracking-tight">
+            Cultivating Character, Scholarship, and Service for Mindoro.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+            Eastern Mindoro College, Inc. provides an enduring academic foundation from <strong class="text-emc-navy dark:text-white font-semibold">Elementary, Junior High, and Senior High School</strong> to accredited <strong class="text-emc-navy dark:text-white font-semibold">Baccalaureate Degree Programs</strong>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#programs" class="px-6 py-3.5 rounded-xl bg-emc-navy hover:bg-emc-royal text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm transition shadow-sm flex items-center gap-2">
+              <span>Explore Academic Departments</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#campus-tour" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-emc-gold text-emc-navy dark:text-white font-bold text-sm transition flex items-center gap-2">
+              <i data-lucide="camera" class="w-4 h-4 text-emc-goldDark dark:text-emc-gold"></i>
+              <span>Virtual Campus Tour</span>
+            </a>
+          </div>
+
+          <!-- Classic Key Figures -->
+          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200 dark:border-white/10">
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold">80+</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Years of Educational Heritage</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold">K–12 & Col</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Complete Academic Ladder</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold">CHED & DepEd</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Recognized Programs</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Editable Campus Spotlight Frame -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 shadow-xl">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+              <img 
+                id="heroFeaturedImg"
+                src="images/admin.webp".
+                alt="Eastern Mindoro College Main Campus Facade" 
+                class="w-full h-full object-cover"
+              />
+              <button onclick="openSpotlightEditor()" class="admin-only hidden absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-lg bg-emc-gold text-emc-navy hover:bg-amber-400 font-bold text-xs shadow-lg flex items-center gap-1.5 transition">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                <span>Edit Spotlight</span>
+              </button>
+            </div>
+            <div class="p-5 sm:p-6 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-100 dark:border-white/10">
+              <div>
+                <div id="spotlightLabel" class="text-[11px] font-bold uppercase tracking-wider text-emc-goldDark dark:text-emc-gold">Campus Spotlight</div>
+                <div id="spotlightTitle" class="font-serif font-bold text-lg text-emc-navy dark:text-white">EMC Main Academic & Administration Grounds</div>
+              </div>
+              <a id="spotlightLink" href="#campus-tour" class="shrink-0 text-xs font-bold text-emc-navy dark:text-emc-gold hover:underline flex items-center gap-1">
+                <span id="spotlightLinkText">Tour All Facilities</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- ACADEMIC DEPARTMENTS & PROGRAMS (WITH EDITABLE PHOTOS)    -->
+  <!-- ========================================================= -->
+  <section id="programs" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-slate-200 dark:border-white/10 reveal">
+        <div class="max-w-2xl space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-emc-goldDark dark:text-emc-gold">
+            Academic Departments
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emc-navy dark:text-white">
+            Programs & Colleges
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Explore our Basic Education departments, Senior High School strands, and College degree programs including BSIS, BSCRIM, BSBA, BSED, and BEED.
+          </p>
+        </div>
+
+        <!-- Department Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" id="programTabs">
+          <button data-filter="all" class="program-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy transition">
+            All Programs
+          </button>
+          <button data-filter="elementary" class="program-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
+            Elementary
+          </button>
+          <button data-filter="jhs" class="program-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
+            Junior High
+          </button>
+          <button data-filter="shs" class="program-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
+            Senior High
+          </button>
+          <button data-filter="college" class="program-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
+            College
+          </button>
+        </div>
+      </div>
+
+      <!-- Department Cards Grid -->
+      <div id="programsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+        <!-- Dynamically rendered from state/localStorage -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE & EDITABLE CAMPUS TOUR SECTION                -->
+  <!-- ========================================================= -->
+  <section id="campus-tour" class="py-20 lg:py-28 bg-emc-stone/70 dark:bg-slate-900/60 border-y border-slate-200/90 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div class="max-w-2xl space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-emc-goldDark dark:text-emc-gold">
+            Campus Tour & Facilities
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emc-navy dark:text-white">
+            Explore Our Learning Spaces
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Take a closer look at Eastern Mindoro College’s academic buildings, library resources, computer laboratories, and student facilities.
+          </p>
+        </div>
+
+        <!-- Admin Only: Add New Campus Tour Stop -->
+        <button onclick="openAddFacilityModal()" class="admin-only hidden px-5 py-3 rounded-xl bg-emc-gold text-emc-navy hover:bg-amber-400 font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2 shrink-0">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Add Campus Facility</span>
+        </button>
+      </div>
+
+      <!-- Featured Interactive Campus Tour Viewer -->
+      <div id="featuredTourViewer" class="mb-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 overflow-hidden shadow-lg reveal">
+        <!-- Rendered dynamically with currently selected facility -->
+      </div>
+
+      <!-- Facility Thumbnails / Cards Grid -->
+      <div id="campusTourGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically from campusFacilities state -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- EMC DIGITAL PORTALS HUB (PROTECTED BY ADMIN MODE)         -->
+  <!-- ========================================================= -->
+  <section id="portals" class="py-20 lg:py-28 bg-emc-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-emc-gold">
+            Institutional Systems
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold">
+            EMC Digital Portals Hub
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base">
+            Direct gateway to Eastern Mindoro College’s Student Information System, Learning Management System, and campus web applications.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Visible only when Admin is logged in -->
+          <button onclick="openPortalManager()" class="admin-only hidden px-5 py-2.5 rounded-xl bg-emc-gold text-emc-navy hover:bg-amber-400 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+            <i data-lucide="settings-2" class="w-4 h-4"></i>
+            <span>Manage Portal Links</span>
+          </button>
+
+          <!-- Visible when logged out so admin knows how to edit -->
+          <button id="portalLockHintBtn" onclick="openLoginModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 text-xs font-semibold flex items-center gap-2 transition">
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-emc-gold"></i>
+            <span>Admin Login to Edit Links</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="flex flex-wrap items-center gap-2 mb-8">
+        <button onclick="filterPortals('all')" class="portal-filter active px-4 py-1.5 rounded-lg text-xs font-bold bg-emc-gold text-emc-navy transition">All Portals</button>
+        <button onclick="filterPortals('Students')" class="portal-filter px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Students</button>
+        <button onclick="filterPortals('Academics')" class="portal-filter px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Academics & LMS</button>
+        <button onclick="filterPortals('Finance & Admin')" class="portal-filter px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Finance & Admin</button>
+        <button onclick="filterPortals('Admissions')" class="portal-filter px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Admissions</button>
+      </div>
+
+      <!-- Portals Grid -->
+      <div id="portalsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- ADMISSIONS & PRE-REGISTRATION                             -->
+  <!-- ========================================================= -->
+  <section id="admissions" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-8 sm:p-12 lg:p-14 shadow-sm reveal">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          
+          <div class="lg:col-span-7 space-y-5">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-emc-goldDark dark:text-emc-gold">
+              Admissions & Enrollment
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emc-navy dark:text-white">
+              Enrollment Requirements & Guidelines
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              Review the documentary requirements for your academic level before submitting your online pre-registration form.
+            </p>
+
+            <!-- Checklist Tabs -->
+            <div class="pt-2">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <button onclick="showReqTab('basic')" id="reqBtn-basic" class="req-tab px-4 py-2 rounded-xl text-xs font-bold bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy transition">
+                  Elementary & JHS
+                </button>
+                <button onclick="showReqTab('shs')" id="reqBtn-shs" class="req-tab px-4 py-2 rounded-xl text-xs font-semibold bg-emc-stone dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+                  Senior High School
+                </button>
+                <button onclick="showReqTab('college')" id="reqBtn-college" class="req-tab px-4 py-2 rounded-xl text-xs font-semibold bg-emc-stone dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+                  College Freshmen / Transferees
+                </button>
+              </div>
+
+              <div id="reqContent" class="p-5 rounded-xl bg-emc-ivory dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-3">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-emc-navy text-white p-7 sm:p-8 border border-emc-gold/40 space-y-5">
+              <h3 class="font-serif font-bold text-2xl text-white">Online Pre-Registration</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Reserve your admission slot for Academic Year 2026–2027. Our Registrar and Admissions Office will confirm your schedule via email or SMS.
+              </p>
+
+              <button onclick="openInquiryModal('General Admission')" class="w-full py-3.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-sm flex items-center justify-center gap-2 transition">
+                <span>Start Pre-Registration Form</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+
+              <div class="pt-4 border-t border-white/10 text-xs text-slate-300 space-y-1">
+                <div class="font-semibold text-emc-gold">Office Hours</div>
+                <div>Monday to Friday • 8:00 AM – 5:00 PM</div>
+                <div>Registrar’s Office, Main Administration Building</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
+  <footer class="bg-emc-navyDeep text-slate-300 border-t border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div id="footerLogoContainer" class="w-10 h-10 rounded-xl bg-emc-navy border border-emc-gold/70 flex items-center justify-center overflow-hidden shrink-0">
+              <!-- Synced with Logo -->
+            </div>
+            <div>
+              <div id="footerSchoolTitle" class="font-serif font-bold text-white text-lg leading-tight">Eastern Mindoro College</div>
+              <div class="text-[11px] text-emc-gold uppercase tracking-wider">Bongabong, Oriental Mindoro</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Dedicated to academic integrity, community leadership, and holistic formation in Oriental Mindoro since 1945.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4 text-emc-gold">Departments</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#programs" onclick="selectProgramTab('elementary')" class="hover:text-emc-gold transition">Elementary Department (K–6)</a></li>
+            <li><a href="#programs" onclick="selectProgramTab('jhs')" class="hover:text-emc-gold transition">Junior High School (Grades 7–10)</a></li>
+            <li><a href="#programs" onclick="selectProgramTab('shs')" class="hover:text-emc-gold transition">Senior High (STEM, HUMSS, ABM)</a></li>
+            <li><a href="#programs" onclick="selectProgramTab('college')" class="hover:text-emc-gold transition">BS Information Systems (BSIS)</a></li>
+            <li><a href="#programs" onclick="selectProgramTab('college')" class="hover:text-emc-gold transition">BS Criminology (BSCRIM)</a></li>
+            <li><a href="#programs" onclick="selectProgramTab('college')" class="hover:text-emc-gold transition">BSBA & Teacher Education</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4 text-emc-gold">Campus & Portals</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#campus-tour" class="hover:text-emc-gold transition">School Administration Building</a></li>
+            <li><a href="#campus-tour" class="hover:text-emc-gold transition">Main Academic Library</a></li>
+            <li><a href="#campus-tour" class="hover:text-emc-gold transition">Computer Laboratories (ComLab)</a></li>
+            <li><a href="#portals" class="hover:text-emc-gold transition">EMC Digital Portals Hub</a></li>
+            <li>
+              <button onclick="handleAdminNavClick()" class="text-emc-gold hover:underline font-semibold flex items-center gap-1 mt-1">
+                <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                <span id="footerAdminText">Site Administrator Login</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4 text-emc-gold">Contact Information</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-emc-gold shrink-0 mt-0.5"></i>
+              <span>Poblacion, Bongabong, Oriental Mindoro 5211</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-emc-gold shrink-0"></i>
+              <span>(043) 283-5120</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-emc-gold shrink-0"></i>
+              <span>info@emc.edu.ph</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 Eastern Mindoro College, Inc. All Rights Reserved.</p>
+        <p class="text-emc-gold/80">Official Institutional Portal</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL A: ADMIN LOGIN MODAL                                -->
+  <!-- ========================================================= -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-emc-navy p-6 text-white flex items-center justify-between border-b border-emc-gold/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emc-gold/20 border border-emc-gold flex items-center justify-center text-emc-gold">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold">EMC Site Admin Login</h3>
+            <p class="text-xs text-slate-300">Unlock editing for Logo, Spotlight, Departments, Tour & Portals</p>
+          </div>
+        </div>
+        <button onclick="closeLoginModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="adminLoginForm" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold mb-1">Admin Username</label>
+          <input type="text" id="adminUserInput" required placeholder="admin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-emc-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Admin Password</label>
+          <input type="password" id="adminPassInput" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-emc-gold" />
+        </div>
+
+        <p id="loginErrorMsg" class="hidden text-xs font-semibold text-rose-600">
+          Invalid username or password. Please use admin / emc2026.
+        </p>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emc-navy hover:bg-emc-royal text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm transition">
+          Sign In to Edit Mode
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL B: EDIT SCHOOL LOGO & BRANDING MODAL                -->
+  <!-- ========================================================= -->
+  <div id="logoEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
+        <h3 class="font-serif text-xl font-bold">Edit School Logo & Header Title</h3>
+        <button onclick="closeLogoEditor()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="logoEditorForm" class="p-6 space-y-4">
+        <div class="flex items-center gap-4 p-4 rounded-xl bg-emc-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <div id="logoPreviewBox" class="w-16 h-16 rounded-xl bg-emc-navy border border-emc-gold flex items-center justify-center overflow-hidden shrink-0"></div>
+          <div class="text-xs text-slate-600 dark:text-slate-300">
+            <div class="font-bold text-emc-navy dark:text-white mb-1">Current School Crest / Logo</div>
+            Upload a PNG, JPG, or SVG logo from your device or paste a direct image URL below.
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Upload Logo Image File (PNG/JPG/WEBP)</label>
+          <input type="file" id="logoFileInput" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emc-navy file:text-white hover:file:bg-emc-royal cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Or Paste Logo Image URL</label>
+          <input type="url" id="logoUrlInput" placeholder="https://example.com/emc-logo.png" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Institution Name</label>
+            <input type="text" id="schoolTitleInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Tagline / Subtitle</label>
+            <input type="text" id="schoolSubtitleInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 gap-3">
+          <button type="button" onclick="resetDefaultLogo()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+            Restore Default Crest
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs sm:text-sm">
+            Save Logo & Branding
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL B2: EDIT HERO / CAMPUS SPOTLIGHT MODAL              -->
+  <!-- ========================================================= -->
+  <div id="spotlightEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
+        <h3 class="font-serif text-xl font-bold">Edit Campus Spotlight</h3>
+        <button onclick="closeSpotlightEditor()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="spotlightEditorForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-100 dark:bg-slate-800">
+          <img id="spotlightPreviewImg" src="" alt="Spotlight Preview" class="w-full h-full object-cover" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Upload Spotlight Photo</label>
+          <input type="file" id="spotlightFileInput" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emc-navy file:text-white hover:file:bg-emc-royal cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Or Paste Spotlight Photo URL</label>
+          <input type="url" id="spotlightUrlInput" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Spotlight Label</label>
+            <input type="text" id="spotlightLabelInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Action Link Text</label>
+            <input type="text" id="spotlightLinkTextInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Spotlight Title</label>
+          <input type="text" id="spotlightTitleInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Destination Link (e.g. #campus-tour or https://...)</label>
+          <input type="text" id="spotlightLinkInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeSpotlightEditor()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs sm:text-sm">
+            Save Spotlight
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL C: EDIT DEPARTMENT / PROGRAM PHOTO & DETAILS        -->
+  <!-- ========================================================= -->
+  <div id="editProgramModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Edit Department Photo & Info</h3>
+          <p id="editProgBadgeLabel" class="text-xs text-emc-gold">Department</p>
+        </div>
+        <button onclick="closeEditProgramModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="editProgramForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="editProgId" />
+
+        <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/9] bg-slate-100 dark:bg-slate-800">
+          <img id="editProgPreviewImg" src="" alt="Department Preview" class="w-full h-full object-cover" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Upload Department Photo (Students / Lab / Activities)</label>
+          <input type="file" id="editProgFileInput" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emc-navy file:text-white hover:file:bg-emc-royal cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Or Paste Photo URL</label>
+          <input type="url" id="editProgUrlInput" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Program / Department Title</label>
+          <input type="text" id="editProgTitleInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Subtitle / Track Specialization</label>
+          <input type="text" id="editProgSubtitleInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Description</label>
+          <textarea id="editProgDescInput" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeEditProgramModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs sm:text-sm">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL D: EDIT / ADD CAMPUS TOUR FACILITY MODAL            -->
+  <!-- ========================================================= -->
+  <div id="facilityEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
+        <h3 id="facilityModalHeading" class="font-serif text-xl font-bold">Edit Campus Tour Facility</h3>
+        <button onclick="closeFacilityEditor()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="facilityEditorForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="facilityIdInput" />
+
+        <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/9] bg-slate-100 dark:bg-slate-800">
+          <img id="facilityPreviewImg" src="" alt="Facility Preview" class="w-full h-full object-cover" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Upload Facility Photo (Admin Building, Library, ComLab, etc.)</label>
+          <input type="file" id="facilityFileInput" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emc-navy file:text-white hover:file:bg-emc-royal cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Or Paste Photo URL</label>
+          <input type="url" id="facilityUrlInput" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Facility Name *</label>
+            <input type="text" id="facilityNameInput" required placeholder="e.g., Computer Laboratory (ComLab)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Building / Zone Tag *</label>
+            <input type="text" id="facilityZoneInput" required placeholder="e.g., IT & Academic Wing" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Facility Description *</label>
+          <textarea id="facilityDescInput" rows="3" required placeholder="Describe the equipment, capacity, and purpose of this facility..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeFacilityEditor()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs sm:text-sm">
+            Save Facility
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL E: PROGRAM CURRICULUM DETAILS MODAL                 -->
+  <!-- ========================================================= -->
+  <div id="programModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="relative h-48 sm:h-56 w-full bg-emc-navy">
+        <img id="modalProgramImg" src="" alt="Program Cover" class="w-full h-full object-cover opacity-80" />
+        <div class="absolute inset-0 bg-gradient-to-t from-emc-navy via-emc-navy/50 to-transparent"></div>
+        <button onclick="closeProgramModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-emc-navy/80 hover:bg-emc-navy text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div class="absolute bottom-4 left-6 right-6 text-white">
+          <span id="modalLevelBadge" class="inline-block px-2.5 py-0.5 rounded bg-emc-gold text-emc-navy text-[11px] font-bold uppercase tracking-wider mb-1.5">
+            Department
+          </span>
+          <h3 id="modalProgramTitle" class="font-serif text-2xl sm:text-3xl font-bold leading-tight">Program Title</h3>
+          <p id="modalProgramSubtitle" class="text-xs text-emc-goldSoft mt-0.5">Subtitle</p>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5 max-h-[65vh] overflow-y-auto">
+        <p id="modalProgramDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emc-navy dark:text-emc-gold mb-2.5">
+            Curriculum Highlights & Training
+          </h4>
+          <ul id="modalProgramHighlights" class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm"></ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-emc-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emc-navy dark:text-emc-gold mb-1">
+            Career Pathways & Opportunities
+          </h4>
+          <p id="modalProgramCareers" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+          <button onclick="closeProgramModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold">
+            Close
+          </button>
+          <button id="modalApplyBtn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-xs sm:text-sm">
+            Pre-Register for this Program
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL F: PORTALS MANAGER MODAL (ADMIN ONLY)               -->
+  <!-- ========================================================= -->
+  <div id="portalManagerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Manage EMC Digital Portals</h3>
+          <p class="text-xs text-slate-300">Add or remove official school portal links</p>
+        </div>
+        <button onclick="closePortalManager()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+        <form id="addPortalForm" class="p-5 rounded-xl bg-emc-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emc-navy dark:text-emc-gold">+ Add New Portal Link</h4>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Portal Name *</label>
+              <input type="text" id="portalNameInput" required placeholder="e.g., EMC Student Portal" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Category *</label>
+              <select id="portalCategoryInput" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                <option value="Students">Students</option>
+                <option value="Academics">Academics & LMS</option>
+                <option value="Finance & Admin">Finance & Admin</option>
+                <option value="Admissions">Admissions</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1">Portal URL *</label>
+            <input type="url" id="portalUrlInput" required placeholder="https://portal.emc.edu.ph" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1">Short Description *</label>
+            <input type="text" id="portalDescInput" required placeholder="View grades, class schedules, and announcements" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-sm">
+            Save Portal Link
+          </button>
+        </form>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+            Active Portal Links (<span id="portalCountBadge">0</span>)
+          </h4>
+          <div id="managePortalsList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL G: ONLINE ADMISSION PRE-REGISTRATION                -->
+  <!-- ========================================================= -->
+  <div id="inquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Online Pre-Registration</h3>
+          <p class="text-xs text-emc-goldSoft">Eastern Mindoro College, Inc.</p>
+        </div>
+        <button onclick="closeInquiryModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="inquiryForm" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold mb-1">Applicant Full Name *</label>
+          <input type="text" id="inqName" required placeholder="Juan Dela Cruz" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Email Address *</label>
+            <input type="email" id="inqEmail" required placeholder="student@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Mobile Number *</label>
+            <input type="tel" id="inqPhone" required placeholder="09XX-XXX-XXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Department / Degree Program *</label>
+          <select id="inqProgram" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">
+            <option value="General Admission">Select Department / Program...</option>
+            <optgroup label="Basic Education">
+              <option value="Elementary Department (K-6)">Elementary Department (K–6)</option>
+              <option value="Junior High School (Grades 7-10)">Junior High School (Grades 7–10)</option>
+            </optgroup>
+            <optgroup label="Senior High School (SHS)">
+              <option value="SHS - STEM">SHS – STEM Strand</option>
+              <option value="SHS - HUMSS">SHS – HUMSS Strand</option>
+              <option value="SHS - ABM">SHS – ABM Strand</option>
+            </optgroup>
+            <optgroup label="College Degree Programs">
+              <option value="BSIS - BS in Information Systems">BSIS – BS in Information Systems</option>
+              <option value="BSBA - Financial & Marketing Management">BSBA – Financial & Marketing Management</option>
+              <option value="BSCRIM - BS in Criminology">BSCRIM – BS in Criminology</option>
+              <option value="BSED & BEED - Teacher Education">BSED & BEED – Teacher Education</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Applicant Classification</label>
+          <select id="inqType" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">
+            <option value="New Student / Incoming Freshman">New Student / Incoming Freshman</option>
+            <option value="Transferee">Transferee</option>
+            <option value="Returning Student">Returning EMC Student</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emc-navy hover:bg-emc-royal text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm transition">
+          Submit Pre-Registration
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    // ===========================================================
+    // 1. CLIENT-SIDE IMAGE COMPRESSION (PREVENTS LOCALSTORAGE FULL)
+    // ===========================================================
+    function compressImageFile(file, maxWidth = 960, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve(dataUrl);
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ===========================================================
+    // 2. ADMIN AUTHENTICATION & EDIT MODE STATE
+    // ===========================================================
+    let isAdmin = sessionStorage.getItem('emc_admin_authenticated') === 'true';
+
+    function updateAdminUI() {
+      const banner = document.getElementById('adminBanner');
+      const topBtnText = document.getElementById('topAdminBtnText');
+      const footerAdminText = document.getElementById('footerAdminText');
+      const portalLockHintBtn = document.getElementById('portalLockHintBtn');
+
+      if (isAdmin) {
+        banner.classList.remove('hidden');
+        topBtnText.textContent = 'Admin Mode (Active)';
+        footerAdminText.textContent = 'Admin Mode Active (Click to Logout)';
+        if (portalLockHintBtn) portalLockHintBtn.classList.add('hidden');
+        document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+      } else {
+        banner.classList.add('hidden');
+        topBtnText.textContent = 'Admin Login';
+        footerAdminText.textContent = 'Site Administrator Login';
+        if (portalLockHintBtn) portalLockHintBtn.classList.remove('hidden');
+        document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+      }
+      lucide.createIcons();
+    }
+
+    function handleAdminNavClick() {
+      if (isAdmin) {
+        logoutAdmin();
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById('loginErrorMsg').classList.add('hidden');
+      const modal = document.getElementById('adminLoginModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('adminUserInput').value.trim();
+      const pass = document.getElementById('adminPassInput').value.trim();
+
+      if (user === 'admin' && pass === 'emc2026') {
+        isAdmin = true;
+        sessionStorage.setItem('emc_admin_authenticated', 'true');
+        closeLoginModal();
+        e.target.reset();
+        renderPrograms(currentProgramFilter);
+        renderCampusTour();
+        renderPortals();
+        updateAdminUI();
+        showToast('Admin Editing Mode enabled. You can now edit photos, logo, spotlight, and campus tour.');
+      } else {
+        document.getElementById('loginErrorMsg').classList.remove('hidden');
+      }
+    });
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem('emc_admin_authenticated');
+      renderPrograms(currentProgramFilter);
+      renderCampusTour();
+      renderPortals();
+      updateAdminUI();
+      showToast('Exited Admin Editing Mode.');
+    }
+
+    // ===========================================================
+    // 3. EDITABLE SCHOOL LOGO & BRANDING
+    // ===========================================================
+    const defaultCrestSVG = `
+      <svg class="w-7 h-7 text-emc-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z" fill="rgba(197,155,39,0.18)"/>
+        <path d="M12 6.5l4.5 2.25-4.5 2.25-4.5-2.25L12 6.5z" fill="#C59B27"/>
+        <path d="M8.5 10.5v3.2c0 1.2 1.6 2.3 3.5 2.3s3.5-1.1 3.5-2.3v-3.2"/>
+        <path d="M12 16v3.5"/>
+      </svg>
+    `;
+
+    let brandingState = {
+      logoUrl: 'images/logo.jpg.jpg',
+      title: 'Eastern Mindoro College',
+      subtitle: 'Incorporated • Est. 1945'
+    };
+
+    function initBranding() {
+      try {
+        const saved = localStorage.getItem('emc_branding_v2');
+        if (saved) brandingState = JSON.parse(saved);
+      } catch (e) {}
+      applyBranding();
+    }
+
+    function applyBranding() {
+      const navLogo = document.getElementById('navLogoContainer');
+      const footerLogo = document.getElementById('footerLogoContainer');
+
+      if (brandingState.logoUrl) {
+        const imgTag = `<img src="${brandingState.logoUrl}" alt="EMC Official Logo" class="w-full h-full object-cover" />`;
+        navLogo.innerHTML = imgTag;
+        footerLogo.innerHTML = imgTag;
+      } else {
+        navLogo.innerHTML = defaultCrestSVG;
+        footerLogo.innerHTML = defaultCrestSVG;
+      }
+
+      document.getElementById('navSchoolTitle').textContent = brandingState.title;
+      document.getElementById('navSchoolSubtitle').textContent = brandingState.subtitle;
+      document.getElementById('footerSchoolTitle').textContent = brandingState.title;
+    }
+
+    function openLogoEditor() {
+      const previewBox = document.getElementById('logoPreviewBox');
+      previewBox.innerHTML = brandingState.logoUrl
+        ? `<img src="${brandingState.logoUrl}" class="w-full h-full object-cover" />`
+        : defaultCrestSVG;
+
+      document.getElementById('logoUrlInput').value = brandingState.logoUrl.startsWith('data:') ? '' : brandingState.logoUrl;
+      document.getElementById('schoolTitleInput').value = brandingState.title;
+      document.getElementById('schoolSubtitleInput').value = brandingState.subtitle;
+
+      const modal = document.getElementById('logoEditorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLogoEditor() {
+      const modal = document.getElementById('logoEditorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('logoFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 400, 0.85);
+        document.getElementById('logoPreviewBox').innerHTML = `<img src="${compressed}" class="w-full h-full object-cover" />`;
+        document.getElementById('logoPreviewBox').dataset.pendingLogo = compressed;
+      } catch (err) {
+        showToast('Could not read logo image file.');
+      }
+    });
+
+    document.getElementById('logoEditorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const previewBox = document.getElementById('logoPreviewBox');
+      const urlVal = document.getElementById('logoUrlInput').value.trim();
+
+      if (previewBox.dataset.pendingLogo) {
+        brandingState.logoUrl = previewBox.dataset.pendingLogo;
+        delete previewBox.dataset.pendingLogo;
+      } else if (urlVal) {
+        brandingState.logoUrl = urlVal;
+      }
+
+      brandingState.title = document.getElementById('schoolTitleInput').value.trim() || 'Eastern Mindoro College';
+      brandingState.subtitle = document.getElementById('schoolSubtitleInput').value.trim() || 'Incorporated • Est. 1945';
+
+      localStorage.setItem('emc_branding_v2', JSON.stringify(brandingState));
+      applyBranding();
+      closeLogoEditor();
+      showToast('School logo and header branding updated.');
+    });
+
+    function resetDefaultLogo() {
+      brandingState.logoUrl = '';
+      delete document.getElementById('logoPreviewBox').dataset.pendingLogo;
+      localStorage.setItem('emc_branding_v2', JSON.stringify(brandingState));
+      applyBranding();
+      closeLogoEditor();
+      showToast('Restored default EMC institutional crest.');
+    }
+
+    // ===========================================================
+    // 3B. EDITABLE CAMPUS SPOTLIGHT
+    // ===========================================================
+    const defaultSpotlight = {
+      image: 'images/admin.webp',
+      label: 'Campus Spotlight',
+      title: 'EMC Main Academic & Administration Grounds',
+      linkText: 'Tour All Facilities',
+      linkUrl: '#campus-tour'
+    };
+
+    let spotlightState = { ...defaultSpotlight };
+
+    function initSpotlight() {
+      try {
+        const saved = localStorage.getItem('emc_spotlight_v1');
+        if (saved) spotlightState = { ...defaultSpotlight, ...JSON.parse(saved) };
+      } catch (e) {}
+      applySpotlight();
+    }
+
+    function applySpotlight() {
+      const imgEl = document.getElementById('heroFeaturedImg');
+      const labelEl = document.getElementById('spotlightLabel');
+      const titleEl = document.getElementById('spotlightTitle');
+      const linkTextEl = document.getElementById('spotlightLinkText');
+      const linkEl = document.getElementById('spotlightLink');
+
+      if (imgEl) {
+        imgEl.src = spotlightState.image;
+        imgEl.alt = spotlightState.title;
+      }
+      if (labelEl) labelEl.textContent = spotlightState.label;
+      if (titleEl) titleEl.textContent = spotlightState.title;
+      if (linkTextEl) linkTextEl.textContent = spotlightState.linkText;
+      if (linkEl) {
+        linkEl.href = spotlightState.linkUrl || '#campus-tour';
+        if (spotlightState.linkUrl && spotlightState.linkUrl.startsWith('http')) {
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener noreferrer';
+        } else {
+          linkEl.removeAttribute('target');
+          linkEl.removeAttribute('rel');
+        }
+      }
+    }
+
+    function openSpotlightEditor() {
+      if (!isAdmin) return;
+      const previewImg = document.getElementById('spotlightPreviewImg');
+      previewImg.src = spotlightState.image;
+      delete previewImg.dataset.pendingImage;
+
+      document.getElementById('spotlightFileInput').value = '';
+      document.getElementById('spotlightUrlInput').value = spotlightState.image.startsWith('data:') ? '' : spotlightState.image;
+      document.getElementById('spotlightLabelInput').value = spotlightState.label;
+      document.getElementById('spotlightLinkTextInput').value = spotlightState.linkText;
+      document.getElementById('spotlightTitleInput').value = spotlightState.title;
+      document.getElementById('spotlightLinkInput').value = spotlightState.linkUrl;
+
+      const modal = document.getElementById('spotlightEditorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSpotlightEditor() {
+      const modal = document.getElementById('spotlightEditorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('spotlightFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 1100, 0.8);
+        const imgEl = document.getElementById('spotlightPreviewImg');
+        imgEl.src = compressed;
+        imgEl.dataset.pendingImage = compressed;
+      } catch (err) {
+        showToast('Could not process spotlight photo.');
+      }
+    });
+
+    document.getElementById('spotlightEditorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const previewImg = document.getElementById('spotlightPreviewImg');
+      const urlVal = document.getElementById('spotlightUrlInput').value.trim();
+
+      let finalImage = spotlightState.image;
+      if (previewImg.dataset.pendingImage) {
+        finalImage = previewImg.dataset.pendingImage;
+      } else if (urlVal) {
+        finalImage = urlVal;
+      }
+
+      spotlightState = {
+        image: finalImage,
+        label: document.getElementById('spotlightLabelInput').value.trim() || defaultSpotlight.label,
+        title: document.getElementById('spotlightTitleInput').value.trim() || defaultSpotlight.title,
+        linkText: document.getElementById('spotlightLinkTextInput').value.trim() || defaultSpotlight.linkText,
+        linkUrl: document.getElementById('spotlightLinkInput').value.trim() || defaultSpotlight.linkUrl
+      };
+
+      try {
+        localStorage.setItem('emc_spotlight_v1', JSON.stringify(spotlightState));
+      } catch (err) {
+        showToast('Storage limit reached. Try uploading a smaller photo.');
+      }
+
+      applySpotlight();
+      closeSpotlightEditor();
+      showToast('Campus Spotlight updated.');
+    });
+
+    // ===========================================================
+    // 4. EDITABLE DEPARTMENTS & PROGRAMS (BSIS, BSCRIM, ETC.)
+    // ===========================================================
+    const defaultPrograms = [
+      {
+        id: 'bsis',
+        category: 'college',
+        levelLabel: 'College of Computing',
+        code: 'BSIS',
+        title: 'BS in Information Systems',
+        subtitle: 'Software Engineering, Databases & Enterprise IT',
+        image: 'images/bsis.jpeg',
+        shortDesc: 'Prepares future systems analysts, web & mobile developers, and IT project managers to design organizational information systems.',
+        highlights: [
+          'Full-Stack Web & Mobile Application Development',
+          'Database Management Systems & Cloud Infrastructure',
+          'Systems Analysis, Design & Enterprise Architecture',
+          'Capstone System Defense & Industry OJT'
+        ],
+        careers: 'Software Developer, Systems Analyst, Database Administrator, IT Project Manager.'
+      },
+      {
+        id: 'bscrim',
+        category: 'college',
+        levelLabel: 'College of Criminal Justice',
+        code: 'BSCRIM',
+        title: 'BS in Criminology',
+        subtitle: 'Law Enforcement, Forensic Science & Public Safety',
+        image: 'images/crim.jpg',
+        shortDesc: 'Molds disciplined, ethical public safety and forensic specialists equipped for the Criminologist Licensure Examination (CLE).',
+        highlights: [
+          'Criminalistics, Forensic Photography & Ballistics',
+          'Criminal Law, Jurisprudence & Crime Investigation',
+          'Tactical Defense, Physical Conditioning & Drills',
+          'Structured CLE Board Review & Agency Practicum'
+        ],
+        careers: 'Licensed Criminologist, PNP/BJMP/BFP Officer, Forensic Specialist, Investigator.'
+      },
+      {
+        id: 'bsba',
+        category: 'college',
+        levelLabel: 'College of Business',
+        code: 'BSBA',
+        title: 'BS in Business Administration',
+        subtitle: 'Majors: Financial Management • Marketing Management',
+        image: 'images/bsba.jpg',
+        shortDesc: 'Develops strategic financial analysts, banking professionals, and marketing executives prepared for modern enterprise leadership.',
+        highlights: [
+          'Financial Management: Corporate Finance, Banking & Investment',
+          'Marketing Management: Brand Strategy & Digital Commerce',
+          'Business Feasibility Studies & Enterprise Simulation',
+          'Corporate & Financial Institution Internship'
+        ],
+        careers: 'Financial Analyst, Bank Officer, Marketing Manager, Entrepreneur.'
+      },
+      {
+        id: 'education',
+        category: 'college',
+        levelLabel: 'College of Teacher Education',
+        code: 'BSED & BEED',
+        title: 'Teacher Education Programs',
+        subtitle: 'Secondary Education & Elementary Education',
+        image: 'images/edu.jpg',
+        shortDesc: 'Cultivates dedicated educators equipped with contemporary pedagogy and instructional mastery for the Licensure Examination for Teachers.',
+        highlights: [
+          'BSED: Major field specialization & secondary pedagogy',
+          'BEED: Comprehensive elementary curriculum mastery',
+          'Educational Technology & Classroom Assessment',
+          'Field Study & Off-Campus Practice Teaching'
+        ],
+        careers: 'Licensed Professional Teacher, Curriculum Developer, School Administrator.'
+      },
+      {
+        id: 'shs-stem',
+        category: 'shs',
+        levelLabel: 'Senior High School',
+        code: 'SHS • STEM',
+        title: 'Science, Technology, Engineering & Math',
+        subtitle: 'Grades 11–12 • Academic Track',
+        image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',
+        shortDesc: 'Rigorous analytical and laboratory preparation for students pursuing computing, engineering, healthcare, and natural sciences.',
+        highlights: [
+          'Pre-Calculus, Basic Calculus, Physics & Chemistry',
+          'Scientific Research & Laboratory Experimentation',
+          'DepEd SHS Voucher Program Accepted',
+          'Direct preparation for BSIS & STEM degrees'
+        ],
+        careers: 'Pathway to BSIS, Engineering, Nursing, Medicine, and Sciences.'
+      },
+      {
+        id: 'shs-humss-abm',
+        category: 'shs',
+        levelLabel: 'Senior High School',
+        code: 'SHS • HUMSS & ABM',
+        title: 'Humanities & Business Strands',
+        subtitle: 'Grades 11–12 • HUMSS & ABM Tracks',
+        image: 'images/jhs.jpg',
+        shortDesc: 'Specialized senior high tracks building communication, civic leadership, accountancy, and entrepreneurial foundations.',
+        highlights: [
+          'HUMSS: Philippine Politics, Creative Writing & Social Research',
+          'ABM: Fundamentals of Accountancy, Business Finance & Marketing',
+          'DepEd SHS Voucher Program Accepted',
+          'Seamless transition to BSCRIM, BSED/BEED, and BSBA'
+        ],
+        careers: 'Pathway to Criminology, Teacher Education, Business Administration, and Law.'
+      },
+      {
+        id: 'jhs',
+        category: 'jhs',
+        levelLabel: 'Basic Education',
+        code: 'Grades 7–10',
+        title: 'Junior High School Department',
+        subtitle: 'Enhanced K–12 Secondary Education',
+        image: 'images/jhs.jpg',
+        shortDesc: 'Fosters critical inquiry, digital literacy, leadership, and strong moral values during the formative high school years.',
+        highlights: [
+          'DepEd MATATAG-aligned secondary curriculum',
+          'Computer literacy, science labs, and campus journalism',
+          'Student government, athletics, and cultural organizations',
+          'Senior High School career & strand advising'
+        ],
+        careers: 'Prepares completers for Senior High School academic tracks.'
+      },
+      {
+        id: 'elem',
+        category: 'elementary',
+        levelLabel: 'Basic Education',
+        code: 'Kindergarten – Grade 6',
+        title: 'Elementary Department',
+        subtitle: 'Foundational Literacy, Numeracy & Values',
+        image: 'images/elem.jpg',
+        shortDesc: 'A nurturing, structured environment where young Mindoreños develop reading fluency, mathematical confidence, and good character.',
+        highlights: [
+          'Strong foundational reading, writing, and mathematics',
+          'Interactive science discovery and arts',
+          'Values education and character formation',
+          'Safe, child-centered classrooms'
+        ],
+        careers: 'Builds the academic foundation for Junior High School.'
+      }
+    ];
+
+    let programsList = [];
+    let currentProgramFilter = 'all';
+
+    function initPrograms() {
+      try {
+        const saved = localStorage.getItem('emc_programs_v2');
+        programsList = saved ? JSON.parse(saved) : [...defaultPrograms];
+      } catch (e) {
+        programsList = [...defaultPrograms];
+      }
+      renderPrograms('all');
+    }
+
+    function savePrograms() {
+      try {
+        localStorage.setItem('emc_programs_v2', JSON.stringify(programsList));
+      } catch (e) {
+        showToast('Storage limit reached. Try uploading a smaller photo.');
+      }
+    }
+
+    function renderPrograms(filter = 'all') {
+      currentProgramFilter = filter;
+      const grid = document.getElementById('programsGrid');
+      const filtered = filter === 'all'
+        ? programsList
+        : programsList.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(prog => `
+        <article class="academic-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-white/10 overflow-hidden flex flex-col justify-between shadow-sm">
+          <div>
+            <!-- Department Photo Header -->
+            <div class="photo-frame relative aspect-[16/10] w-full overflow-hidden bg-slate-200 dark:bg-slate-800 border-b border-slate-100 dark:border-white/10">
+              <img src="${prog.image}" alt="${prog.title}" class="w-full h-full object-cover" />
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-emc-navy/90 text-emc-gold font-bold text-xs tracking-wide backdrop-blur-sm">
+                ${prog.code}
+              </div>
+              ${isAdmin ? `
+                <button onclick="openEditProgramModal('${prog.id}')" class="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-emc-gold text-emc-navy hover:bg-amber-400 font-bold text-xs shadow-lg flex items-center gap-1.5 transition">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                  <span>Edit Photo & Info</span>
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="p-6">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emc-goldDark dark:text-emc-gold mb-1">
+                ${prog.levelLabel}
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-emc-navy dark:text-white leading-snug">
+                ${prog.title}
+              </h3>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
+                ${prog.subtitle}
+              </p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                ${prog.shortDesc}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 py-4 bg-emc-ivory/60 dark:bg-slate-800/40 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-3">
+            <button onclick="openProgramModal('${prog.id}')" class="text-xs font-bold text-emc-navy dark:text-emc-gold hover:underline flex items-center gap-1">
+              <span>Program Details</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="openInquiryModal('${prog.code} - ${prog.title}')" class="px-3.5 py-1.5 rounded-lg bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy text-xs font-bold hover:opacity-90 transition">
+              Inquire
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // Filter Tabs
+    document.querySelectorAll('.program-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.program-tab').forEach(b => {
+          b.classList.remove('active', 'bg-emc-navy', 'text-white', 'dark:bg-emc-gold', 'dark:text-emc-navy');
+          b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700');
+        });
+        btn.classList.add('active', 'bg-emc-navy', 'text-white', 'dark:bg-emc-gold', 'dark:text-emc-navy');
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-700');
+        renderPrograms(btn.dataset.filter);
+      });
+    });
+
+    function selectProgramTab(category) {
+      const btn = document.querySelector(`.program-tab[data-filter="${category}"]`);
+      if (btn) btn.click();
+    }
+
+    // Admin Edit Program Photo & Details
+    function openEditProgramModal(id) {
+      const prog = programsList.find(p => p.id === id);
+      if (!prog) return;
+
+      document.getElementById('editProgId').value = prog.id;
+      document.getElementById('editProgBadgeLabel').textContent = `${prog.code} • ${prog.levelLabel}`;
+      document.getElementById('editProgPreviewImg').src = prog.image;
+      delete document.getElementById('editProgPreviewImg').dataset.pendingImage;
+      document.getElementById('editProgFileInput').value = '';
+      document.getElementById('editProgUrlInput').value = prog.image.startsWith('data:') ? '' : prog.image;
+      document.getElementById('editProgTitleInput').value = prog.title;
+      document.getElementById('editProgSubtitleInput').value = prog.subtitle;
+      document.getElementById('editProgDescInput').value = prog.shortDesc;
+
+      const modal = document.getElementById('editProgramModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditProgramModal() {
+      const modal = document.getElementById('editProgramModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('editProgFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 900, 0.78);
+        const imgEl = document.getElementById('editProgPreviewImg');
+        imgEl.src = compressed;
+        imgEl.dataset.pendingImage = compressed;
+      } catch (err) {
+        showToast('Error processing uploaded image.');
+      }
+    });
+
+    document.getElementById('editProgramForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editProgId').value;
+      const idx = programsList.findIndex(p => p.id === id);
+      if (idx === -1) return;
+
+      const previewImg = document.getElementById('editProgPreviewImg');
+      const urlInput = document.getElementById('editProgUrlInput').value.trim();
+
+      if (previewImg.dataset.pendingImage) {
+        programsList[idx].image = previewImg.dataset.pendingImage;
+      } else if (urlInput) {
+        programsList[idx].image = urlInput;
+      }
+
+      programsList[idx].title = document.getElementById('editProgTitleInput').value.trim();
+      programsList[idx].subtitle = document.getElementById('editProgSubtitleInput').value.trim();
+      programsList[idx].shortDesc = document.getElementById('editProgDescInput').value.trim();
+
+      savePrograms();
+      renderPrograms(currentProgramFilter);
+      closeEditProgramModal();
+      showToast(`Updated ${programsList[idx].code} department photo and details.`);
+    });
+
+    // Program Curriculum View Modal
+    function openProgramModal(id) {
+      const prog = programsList.find(p => p.id === id);
+      if (!prog) return;
+
+      document.getElementById('modalProgramImg').src = prog.image;
+      document.getElementById('modalLevelBadge').textContent = `${prog.levelLabel} • ${prog.code}`;
+      document.getElementById('modalProgramTitle').textContent = prog.title;
+      document.getElementById('modalProgramSubtitle').textContent = prog.subtitle;
+      document.getElementById('modalProgramDesc').textContent = prog.shortDesc;
+      document.getElementById('modalProgramCareers').textContent = prog.careers;
+
+      document.getElementById('modalProgramHighlights').innerHTML = prog.highlights.map(item => `
+        <li class="flex items-start gap-2 p-2.5 rounded-xl bg-emc-ivory dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
+          <i data-lucide="check" class="w-4 h-4 text-emc-goldDark dark:text-emc-gold shrink-0 mt-0.5"></i>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modalApplyBtn').onclick = () => {
+        closeProgramModal();
+        openInquiryModal(`${prog.code} - ${prog.title}`);
+      };
+
+      const modal = document.getElementById('programModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeProgramModal() {
+      const modal = document.getElementById('programModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ===========================================================
+    // 5. EDITABLE INTERACTIVE CAMPUS TOUR (ADMIN BLDG, LIBRARY, COMLAB)
+    // ===========================================================
+    const defaultCampusFacilities = [
+      {
+        id: 'admin-bldg',
+        name: 'School Administration Building',
+        zone: 'Main Entrance & Executive Wing',
+        image: 'images/admin.webp',
+        desc: 'Houses the Office of the President, Registrar’s Office, Accounting & Cashier, Admissions Desk, and Student Affairs Services.'
+      },
+      {
+        id: 'main-library',
+        name: 'EMC Main Academic Library',
+        zone: 'Learning Resource Center',
+        image: 'images/logo.jpg.jpg',
+        desc: 'Quiet, air-conditioned reading halls stocked with textbooks, Filipiniana collections, research journals, thesis archives, and digital reference stations.'
+      },
+      {
+        id: 'comlab',
+        name: 'Computer Laboratory (ComLab)',
+        zone: 'Information Systems',
+        image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=80',
+        desc: 'Dedicated workstation laboratories for BSIS and Senior High students equipped with high-speed fiber internet, development tools, and networking hardware.'
+      },
+      {
+        id: 'crim-lab',
+        name: 'Criminology & Forensic Laboratory',
+        zone: 'Criminal Justice Facility',
+        image: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1100&q=80',
+        desc: 'Specialized training rooms for forensic photography, dactyloscopy, polygraphy, crime scene simulation, and defensive tactics.'
+      },
+      
+    ];
+
+    let campusFacilities = [];
+    let selectedFacilityId = 'admin-bldg';
+
+    function initCampusTour() {
+      try {
+        const saved = localStorage.getItem('emc_campus_tour_v2');
+        campusFacilities = saved ? JSON.parse(saved) : [...defaultCampusFacilities];
+      } catch (e) {
+        campusFacilities = [...defaultCampusFacilities];
+      }
+      if (!campusFacilities.some(f => f.id === selectedFacilityId) && campusFacilities.length > 0) {
+        selectedFacilityId = campusFacilities[0].id;
+      }
+      renderCampusTour();
+    }
+
+    function saveCampusTour() {
+      try {
+        localStorage.setItem('emc_campus_tour_v2', JSON.stringify(campusFacilities));
+      } catch (e) {
+        showToast('Storage limit reached. Try uploading a smaller image.');
+      }
+    }
+
+    function selectTourStop(id) {
+      selectedFacilityId = id;
+      renderCampusTour();
+    }
+
+    function renderCampusTour() {
+      const viewer = document.getElementById('featuredTourViewer');
+      const grid = document.getElementById('campusTourGrid');
+      const active = campusFacilities.find(f => f.id === selectedFacilityId) || campusFacilities[0];
+
+      if (active) {
+        viewer.innerHTML = `
+          <div class="grid lg:grid-cols-12">
+            <div class="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[380px] bg-slate-200 dark:bg-slate-800">
+              <img src="${active.image}" alt="${active.name}" class="w-full h-full object-cover" />
+              ${isAdmin ? `
+                <button onclick="openEditFacilityModal('${active.id}')" class="absolute top-4 left-4 px-3.5 py-2 rounded-xl bg-emc-gold text-emc-navy hover:bg-amber-400 font-bold text-xs shadow-lg flex items-center gap-1.5">
+                  <i data-lucide="camera" class="w-4 h-4"></i>
+                  <span>Change Photo / Edit Stop</span>
+                </button>
+              ` : ''}
+            </div>
+            <div class="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
+              <div class="space-y-3">
+                <span class="inline-block px-3 py-1 rounded-lg bg-emc-stone dark:bg-slate-800 text-emc-goldDark dark:text-emc-gold text-xs font-bold uppercase tracking-wider">
+                  ${active.zone}
+                </span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emc-navy dark:text-white">
+                  ${active.name}
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  ${active.desc}
+                </p>
+              </div>
+
+              <div class="pt-6 mt-6 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
+                <span class="text-xs text-slate-500 font-medium">
+                  Stop ${campusFacilities.findIndex(f => f.id === active.id) + 1} of ${campusFacilities.length}
+                </span>
+                <div class="flex items-center gap-2">
+                  <button onclick="stepTour(-1)" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition" title="Previous Stop">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="stepTour(1)" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition" title="Next Stop">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      grid.innerHTML = campusFacilities.map(fac => {
+        const isSelected = fac.id === selectedFacilityId;
+        return `
+          <div onclick="selectTourStop('${fac.id}')" class="tour-card cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border ${isSelected ? 'border-emc-gold ring-2 ring-emc-gold/30' : 'border-slate-200/90 dark:border-white/10'} overflow-hidden shadow-sm transition">
+            <div class="photo-frame relative aspect-[16/10] bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <img src="${fac.image}" alt="${fac.name}" class="w-full h-full object-cover" />
+              ${isAdmin ? `
+                <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5" onclick="event.stopPropagation()">
+                  <button onclick="openEditFacilityModal('${fac.id}')" class="px-2.5 py-1 rounded-lg bg-emc-gold text-emc-navy font-bold text-[11px] shadow flex items-center gap-1">
+                    <i data-lucide="edit-3" class="w-3 h-3"></i>
+                    <span>Edit</span>
+                  </button>
+                  ${campusFacilities.length > 1 ? `
+                    <button onclick="deleteFacility('${fac.id}')" class="p-1.5 rounded-lg bg-rose-600 text-white shadow" title="Delete Stop">
+                      <i data-lucide="trash-2" class="w-3 h-3"></i>
+                    </button>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+            <div class="p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emc-goldDark dark:text-emc-gold">${fac.zone}</div>
+              <h4 class="font-serif font-bold text-lg text-emc-navy dark:text-white mt-0.5">${fac.name}</h4>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function stepTour(dir) {
+      const idx = campusFacilities.findIndex(f => f.id === selectedFacilityId);
+      if (idx === -1) return;
+      const nextIdx = (idx + dir + campusFacilities.length) % campusFacilities.length;
+      selectedFacilityId = campusFacilities[nextIdx].id;
+      renderCampusTour();
+    }
+
+    function openEditFacilityModal(id) {
+      const fac = campusFacilities.find(f => f.id === id);
+      if (!fac) return;
+
+      document.getElementById('facilityModalHeading').textContent = 'Edit Campus Facility';
+      document.getElementById('facilityIdInput').value = fac.id;
+      document.getElementById('facilityPreviewImg').src = fac.image;
+      delete document.getElementById('facilityPreviewImg').dataset.pendingImage;
+      document.getElementById('facilityFileInput').value = '';
+      document.getElementById('facilityUrlInput').value = fac.image.startsWith('data:') ? '' : fac.image;
+      document.getElementById('facilityNameInput').value = fac.name;
+      document.getElementById('facilityZoneInput').value = fac.zone;
+      document.getElementById('facilityDescInput').value = fac.desc;
+
+      const modal = document.getElementById('facilityEditorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openAddFacilityModal() {
+      document.getElementById('facilityModalHeading').textContent = 'Add New Campus Tour Facility';
+      document.getElementById('facilityIdInput').value = '';
+      const fallbackImg = 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80';
+      document.getElementById('facilityPreviewImg').src = fallbackImg;
+      delete document.getElementById('facilityPreviewImg').dataset.pendingImage;
+      document.getElementById('facilityFileInput').value = '';
+      document.getElementById('facilityUrlInput').value = '';
+      document.getElementById('facilityNameInput').value = '';
+      document.getElementById('facilityZoneInput').value = '';
+      document.getElementById('facilityDescInput').value = '';
+
+      const modal = document.getElementById('facilityEditorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFacilityEditor() {
+      const modal = document.getElementById('facilityEditorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('facilityFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 1000, 0.78);
+        const imgEl = document.getElementById('facilityPreviewImg');
+        imgEl.src = compressed;
+        imgEl.dataset.pendingImage = compressed;
+      } catch (err) {
+        showToast('Could not process facility photo.');
+      }
+    });
+
+    document.getElementById('facilityEditorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('facilityIdInput').value;
+      const previewImg = document.getElementById('facilityPreviewImg');
+      const urlVal = document.getElementById('facilityUrlInput').value.trim();
+      const name = document.getElementById('facilityNameInput').value.trim();
+      const zone = document.getElementById('facilityZoneInput').value.trim();
+      const desc = document.getElementById('facilityDescInput').value.trim();
+
+      let finalImage = previewImg.src;
+      if (previewImg.dataset.pendingImage) {
+        finalImage = previewImg.dataset.pendingImage;
+      } else if (urlVal) {
+        finalImage = urlVal;
+      }
+
+      if (id) {
+        const idx = campusFacilities.findIndex(f => f.id === id);
+        if (idx !== -1) {
+          campusFacilities[idx] = { ...campusFacilities[idx], name, zone, desc, image: finalImage };
+        }
+        showToast(`Updated "${name}" in Campus Tour.`);
+      } else {
+        const newId = 'fac-' + Date.now();
+        campusFacilities.push({ id: newId, name, zone, desc, image: finalImage });
+        selectedFacilityId = newId;
+        showToast(`Added "${name}" to Campus Tour.`);
+      }
+
+      saveCampusTour();
+      renderCampusTour();
+      closeFacilityEditor();
+    });
+
+    function deleteFacility(id) {
+      campusFacilities = campusFacilities.filter(f => f.id !== id);
+      if (selectedFacilityId === id && campusFacilities.length > 0) {
+        selectedFacilityId = campusFacilities[0].id;
+      }
+      saveCampusTour();
+      renderCampusTour();
+      showToast('Campus tour stop removed.');
+    }
+
+    // ===========================================================
+    // 6. DIGITAL PORTALS HUB (ADMIN PROTECTED)
+    // ===========================================================
+    const defaultPortals = [
+      {
+        id: 'sis',
+        name: 'EMC Student Information System (SIS)',
+        category: 'Students',
+        url: 'https://sis.emc.edu.ph',
+        desc: 'Access student grades, class schedules, enrollment status, and academic records.',
+        icon: 'user-check'
+      },
+      {
+        id: 'lms',
+        name: 'EMC Learning Management System (LMS)',
+        category: 'Academics',
+        url: 'https://lms.emc.edu.ph',
+        desc: 'Virtual classrooms, downloadable course modules, online quizzes, and assignments.',
+        icon: 'book-open-check'
+      },
+      {
+        id: 'fintrack',
+        name: 'EMC-FinTrack Transparency Portal',
+        category: 'Finance & Admin',
+        url: 'https://fintrack.emc.edu.ph',
+        desc: 'Student organization financial transparency, fund tracking, and expense monitoring.',
+        icon: 'wallet'
+      },
+      {
+        id: 'enrollment',
+        name: 'Online Admissions & Pre-Enrollment',
+        category: 'Admissions',
+        url: '#admissions',
+        desc: 'Submit incoming student applications, review requirements, and reserve enrollment slots.',
+        icon: 'file-signature'
+      },
+      {
+        id: 'library',
+        name: 'EMC E-Library & Research Hub',
+        category: 'Academics',
+        url: 'https://library.emc.edu.ph',
+        desc: 'Digital journals, capstone & thesis archive for BSIS, BSBA, BSCRIM, and Education.',
+        icon: 'library'
+      },
+      {
+        id: 'registrar',
+        name: 'Registrar & Document Request Portal',
+        category: 'Finance & Admin',
+        url: 'https://registrar.emc.edu.ph',
+        desc: 'Online request for Transcript of Records (TOR), Good Moral, and Certifications.',
+        icon: 'stamp'
+      }
+    ];
+
+    let portals = [];
+    let currentPortalCategory = 'all';
+
+    function initPortals() {
+      try {
+        const saved = localStorage.getItem('emc_custom_portals_v2');
+        portals = saved ? JSON.parse(saved) : [...defaultPortals];
+      } catch (e) {
+        portals = [...defaultPortals];
+      }
+      renderPortals();
+      renderManagePortalsList();
+    }
+
+    function savePortalsToStorage() {
+      localStorage.setItem('emc_custom_portals_v2', JSON.stringify(portals));
+    }
+
+    function renderPortals() {
+      const grid = document.getElementById('portalsGrid');
+      const filtered = currentPortalCategory === 'all'
+        ? portals
+        : portals.filter(p => p.category === currentPortalCategory);
+
+      grid.innerHTML = filtered.map(portal => {
+        const isInternal = portal.url.startsWith('#');
+        const targetAttr = isInternal ? '' : 'target="_blank" rel="noopener noreferrer"';
+        return `
+          <div class="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emc-gold/60 p-6 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-emc-gold/15 border border-emc-gold/40 text-emc-gold flex items-center justify-center">
+                  <i data-lucide="${portal.icon || 'globe'}" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded bg-white/10 text-emc-goldSoft text-[11px] font-semibold">
+                  ${portal.category}
+                </span>
+              </div>
+
+              <h3 class="font-bold text-lg text-white">${portal.name}</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${portal.desc}</p>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400 truncate max-w-[170px]">${portal.url}</span>
+              <a href="${portal.url}" ${targetAttr} class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs transition">
+                <span>Open</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function filterPortals(category) {
+      currentPortalCategory = category;
+      document.querySelectorAll('.portal-filter').forEach(btn => {
+        if ((category === 'all' && btn.textContent.includes('All')) || btn.textContent.includes(category)) {
+          btn.classList.add('bg-emc-gold', 'text-emc-navy', 'font-bold');
+          btn.classList.remove('bg-white/10', 'text-slate-200');
+        } else {
+          btn.classList.remove('bg-emc-gold', 'text-emc-navy', 'font-bold');
+          btn.classList.add('bg-white/10', 'text-slate-200');
+        }
+      });
+      renderPortals();
+    }
+
+    function openPortalManager() {
+      if (!isAdmin) {
+        openLoginModal();
+        return;
+      }
+      renderManagePortalsList();
+      const modal = document.getElementById('portalManagerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePortalManager() {
+      const modal = document.getElementById('portalManagerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderManagePortalsList() {
+      const list = document.getElementById('managePortalsList');
+      document.getElementById('portalCountBadge').textContent = portals.length;
+
+      list.innerHTML = portals.map(p => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <div class="min-w-0">
+            <div class="font-bold text-xs sm:text-sm text-emc-navy dark:text-white truncate">${p.name}</div>
+            <div class="text-[11px] text-slate-500 truncate">${p.category} • ${p.url}</div>
+          </div>
+          <button onclick="deletePortal('${p.id}')" class="shrink-0 p-2 rounded-lg text-rose-600 hover:bg-rose-500/10 transition" title="Remove Portal">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    document.getElementById('addPortalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const name = document.getElementById('portalNameInput').value.trim();
+      const category = document.getElementById('portalCategoryInput').value;
+      const url = document.getElementById('portalUrlInput').value.trim();
+      const desc = document.getElementById('portalDescInput').value.trim();
+
+      if (!name || !url) return;
+
+      portals.unshift({
+        id: 'custom-' + Date.now(),
+        name,
+        category,
+        url,
+        desc,
+        icon: 'globe'
+      });
+
+      savePortalsToStorage();
+      renderPortals();
+      renderManagePortalsList();
+      e.target.reset();
+      showToast(`Added "${name}" to EMC Portals Hub.`);
+    });
+
+    function deletePortal(id) {
+      if (!isAdmin) return;
+      portals = portals.filter(p => p.id !== id);
+      savePortalsToStorage();
+      renderPortals();
+      renderManagePortalsList();
+      showToast('Portal link removed.');
+    }
+
+    // ===========================================================
+    // 7. RESET ALL SITE CUSTOMIZATIONS (ADMIN)
+    // ===========================================================
+    function confirmResetAll() {
+      localStorage.removeItem('emc_branding_v2');
+      localStorage.removeItem('emc_spotlight_v1');
+      localStorage.removeItem('emc_programs_v2');
+      localStorage.removeItem('emc_campus_tour_v2');
+      localStorage.removeItem('emc_custom_portals_v2');
+
+      brandingState = { logoUrl: '', title: 'Eastern Mindoro College', subtitle: 'Incorporated • Est. 1945' };
+      spotlightState = { ...defaultSpotlight };
+      applyBranding();
+      applySpotlight();
+      initPrograms();
+      initCampusTour();
+      initPortals();
+      showToast('All site customizations have been restored to factory defaults.');
+    }
+
+    // ===========================================================
+    // 8. ADMISSIONS CHECKLIST & PRE-REGISTRATION
+    // ===========================================================
+    const requirementsData = {
+      basic: [
+        'Original PSA Birth Certificate (Photocopy & Original for verification)',
+        'Latest DepEd Report Card (Form 138 / SF9) with passing remarks',
+        'Certificate of Good Moral Character from previous school',
+        'Two (2) recent 2x2 ID pictures with white background'
+      ],
+      shs: [
+        'Grade 10 Report Card (SF9) & Junior High School Completion Certificate',
+        'Original PSA Birth Certificate & Certificate of Good Moral Character',
+        'ESC Certificate or QVR Voucher Certificate (for private school completers)',
+        'Chosen Strand Indication: STEM, HUMSS, or ABM'
+      ],
+      college: [
+        'Grade 12 Report Card (SF9) / Form 137 or Honorable Dismissal (for Transferees)',
+        'Certificate of Grades / Official Transcript of Records (for Transferees)',
+        'Original PSA Birth Certificate & Certificate of Good Moral Character',
+        'Accomplished EMC Admission Pre-Registration Form'
+      ]
+    };
+
+    function showReqTab(key) {
+      document.querySelectorAll('.req-tab').forEach(btn => {
+        btn.classList.remove('bg-emc-navy', 'text-white', 'dark:bg-emc-gold', 'dark:text-emc-navy', 'font-bold');
+        btn.classList.add('bg-emc-stone', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+      });
+      const activeBtn = document.getElementById(`reqBtn-${key}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-emc-navy', 'text-white', 'dark:bg-emc-gold', 'dark:text-emc-navy', 'font-bold');
+        activeBtn.classList.remove('bg-emc-stone', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+      }
+
+      document.getElementById('reqContent').innerHTML = requirementsData[key].map(item => `
+        <div class="flex items-start gap-2.5 text-xs sm:text-sm">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emc-goldDark dark:text-emc-gold shrink-0 mt-0.5"></i>
+          <span>${item}</span>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openInquiryModal(selectedProgram = 'General Admission') {
+      const select = document.getElementById('inqProgram');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.includes(selectedProgram.split(' - ')[0])) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      const modal = document.getElementById('inquiryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInquiryModal() {
+      const modal = document.getElementById('inquiryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const prog = document.getElementById('inqProgram').value;
+      closeInquiryModal();
+      e.target.reset();
+      showToast(`Thank you, ${name}! Pre-registration for ${prog} has been submitted.`);
+    });
+
+    // ===========================================================
+    // 9. UTILITIES: TOAST, THEME, MOBILE MENU, REVEAL
+    // ===========================================================
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-emc-navy text-white border border-emc-gold shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 translate-y-3 opacity-0';
+      toast.innerHTML = `
+        <i data-lucide="check-circle" class="w-4 h-4 text-emc-gold shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-3', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-y-3', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('emc_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('emc_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('revealed');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initBranding();
+      initSpotlight();
+      initPrograms();
+      initCampusTour();
+      initPortals();
+      showReqTab('basic');
+      updateAdminUI();
+      initScrollReveal();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

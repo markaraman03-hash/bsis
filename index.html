@@ -107,6 +107,10 @@
         </span>
       </div>
       <div class="flex items-center gap-2.5">
+        <button onclick="openRegistrationsModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="database" class="w-3.5 h-3.5 text-emc-gold"></i>
+          <span>View Pre-Registrations</span>
+        </button>
         <button onclick="confirmResetAll()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-600/80 text-xs font-semibold transition flex items-center gap-1.5">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
           <span>Reset Site Defaults</span>
@@ -271,7 +275,7 @@
               <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Years of Educational Heritage</div>
             </div>
             <div>
-              <div class="font-serif text-3xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold">K–12 & Col</div>
+              <div class="font-serif text-3xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold">K–12 & College</div>
               <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Complete Academic Ladder</div>
             </div>
             <div>
@@ -287,7 +291,7 @@
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
               <img 
                 id="heroFeaturedImg"
-                src="images/admin.webp".
+                src="images/admin.webp"
                 alt="Eastern Mindoro College Main Campus Facade" 
                 class="w-full h-full object-cover"
               />
@@ -1031,6 +1035,24 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- MODAL H: PRE-REGISTRATION DATABASE RECORDS (ADMIN ONLY)     -->
+  <!-- ========================================================= -->
+  <div id="registrationsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Pre-Registration Records</h3>
+          <p id="regSourceSubtitle" class="text-xs text-slate-300">Database & local backup records</p>
+        </div>
+        <button onclick="closeRegistrationsModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="registrationsList" class="p-6 space-y-3 max-h-[70vh] overflow-y-auto text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -1038,6 +1060,9 @@
   <!-- JAVASCRIPT APPLICATION LOGIC                              -->
   <!-- ========================================================= -->
   <script>
+    // PALITAN ITO NG IYONG GOOGLE APPS SCRIPT WEB APP URL
+    const GOOGLE_DB_URL = "https://script.google.com/macros/s/AKfycbybnDDXL_6MwBTcKheYJaDyKAFNIyrem0q5eZWaDu8Y91wCmn285j4pLdgYdR9e7is/exec";
+
     // ===========================================================
     // 1. CLIENT-SIDE IMAGE COMPRESSION (PREVENTS LOCALSTORAGE FULL)
     // ===========================================================
@@ -1163,8 +1188,8 @@
 
     let brandingState = {
       logoUrl: 'images/logo.jpg.jpg',
-      title: 'Eastern Mindoro College',
-      subtitle: 'Incorporated • Est. 1945'
+      title: 'Eastern Mindoro College Inc.',
+      subtitle: '• Est. 1945'
     };
 
     function initBranding() {
@@ -1238,8 +1263,8 @@
         brandingState.logoUrl = urlVal;
       }
 
-      brandingState.title = document.getElementById('schoolTitleInput').value.trim() || 'Eastern Mindoro College';
-      brandingState.subtitle = document.getElementById('schoolSubtitleInput').value.trim() || 'Incorporated • Est. 1945';
+      brandingState.title = document.getElementById('schoolTitleInput').value.trim() || 'Eastern Mindoro College Inc.';
+      brandingState.subtitle = document.getElementById('schoolSubtitleInput').value.trim() || '• Est. 1945';
 
       localStorage.setItem('emc_branding_v2', JSON.stringify(brandingState));
       applyBranding();
@@ -1739,8 +1764,7 @@
         zone: 'Criminal Justice Facility',
         image: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1100&q=80',
         desc: 'Specialized training rooms for forensic photography, dactyloscopy, polygraphy, crime scene simulation, and defensive tactics.'
-      },
-      
+      }
     ];
 
     let campusFacilities = [];
@@ -1823,26 +1847,38 @@
       grid.innerHTML = campusFacilities.map(fac => {
         const isSelected = fac.id === selectedFacilityId;
         return `
-          <div onclick="selectTourStop('${fac.id}')" class="tour-card cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border ${isSelected ? 'border-emc-gold ring-2 ring-emc-gold/30' : 'border-slate-200/90 dark:border-white/10'} overflow-hidden shadow-sm transition">
-            <div class="photo-frame relative aspect-[16/10] bg-slate-200 dark:bg-slate-800 overflow-hidden">
-              <img src="${fac.image}" alt="${fac.name}" class="w-full h-full object-cover" />
-              ${isAdmin ? `
-                <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5" onclick="event.stopPropagation()">
-                  <button onclick="openEditFacilityModal('${fac.id}')" class="px-2.5 py-1 rounded-lg bg-emc-gold text-emc-navy font-bold text-[11px] shadow flex items-center gap-1">
-                    <i data-lucide="edit-3" class="w-3 h-3"></i>
-                    <span>Edit</span>
-                  </button>
-                  ${campusFacilities.length > 1 ? `
-                    <button onclick="deleteFacility('${fac.id}')" class="p-1.5 rounded-lg bg-rose-600 text-white shadow" title="Delete Stop">
-                      <i data-lucide="trash-2" class="w-3 h-3"></i>
+          <div onclick="selectTourStop('${fac.id}')" class="tour-card cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border ${isSelected ? 'border-emc-gold ring-2 ring-emc-gold/30 shadow-md' : 'border-slate-200/90 dark:border-white/10'} overflow-hidden shadow-sm transition flex flex-col justify-between">
+            <div>
+              <div class="photo-frame relative aspect-[16/10] bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <img src="${fac.image}" alt="${fac.name}" class="w-full h-full object-cover" />
+                ${isAdmin ? `
+                  <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5" onclick="event.stopPropagation()">
+                    <button onclick="openEditFacilityModal('${fac.id}')" class="px-2.5 py-1 rounded-lg bg-emc-gold text-emc-navy font-bold text-[11px] shadow flex items-center gap-1">
+                      <i data-lucide="edit-3" class="w-3 h-3"></i>
+                      <span>Edit</span>
                     </button>
-                  ` : ''}
-                </div>
-              ` : ''}
-            </div>
-            <div class="p-4">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-emc-goldDark dark:text-emc-gold">${fac.zone}</div>
-              <h4 class="font-serif font-bold text-lg text-emc-navy dark:text-white mt-0.5">${fac.name}</h4>
+                    ${campusFacilities.length > 1 ? `
+                      <button onclick="deleteFacility('${fac.id}')" class="p-1.5 rounded-lg bg-rose-600 text-white shadow" title="Delete Stop">
+                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                      </button>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
+              <div class="p-5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-emc-goldDark dark:text-emc-gold">${fac.zone}</div>
+                <h4 class="font-serif font-bold text-lg text-emc-navy dark:text-white mt-0.5">${fac.name}</h4>
+                ${isSelected ? `
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pt-3 border-t border-slate-100 dark:border-white/10 leading-relaxed">
+                    ${fac.desc}
+                  </p>
+                ` : `
+                  <p class="text-xs text-slate-400 dark:text-slate-500 mt-2 flex items-center gap-1">
+                    <span>Click to view facility details</span>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                  </p>
+                `}
+              </div>
             </div>
           </div>
         `;
@@ -2163,7 +2199,7 @@
       localStorage.removeItem('emc_campus_tour_v2');
       localStorage.removeItem('emc_custom_portals_v2');
 
-      brandingState = { logoUrl: '', title: 'Eastern Mindoro College', subtitle: 'Incorporated • Est. 1945' };
+      brandingState = { logoUrl: '', title: 'Eastern Mindoro College Inc.', subtitle: '• Est. 1945' };
       spotlightState = { ...defaultSpotlight };
       applyBranding();
       applySpotlight();
@@ -2174,7 +2210,7 @@
     }
 
     // ===========================================================
-    // 8. ADMISSIONS CHECKLIST & PRE-REGISTRATION
+    // 8. ADMISSIONS CHECKLIST, DATABASE SAVE & ADMIN VIEWER
     // ===========================================================
     const requirementsData = {
       basic: [
@@ -2236,14 +2272,110 @@
       modal.classList.remove('flex');
     }
 
-    document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+    function getLocalRegistrations() {
+      try {
+        return JSON.parse(localStorage.getItem('emc_preregistrations_v1') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalRegistration(record) {
+      const list = getLocalRegistrations();
+      list.unshift(record);
+      localStorage.setItem('emc_preregistrations_v1', JSON.stringify(list));
+    }
+
+    function hasConfiguredGoogleDb() {
+      return GOOGLE_DB_URL && !GOOGLE_DB_URL.includes('PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE');
+    }
+
+    document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('inqName').value.trim();
-      const prog = document.getElementById('inqProgram').value;
-      closeInquiryModal();
-      e.target.reset();
-      showToast(`Thank you, ${name}! Pre-registration for ${prog} has been submitted.`);
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving to Database...';
+
+      const record = {
+        id: 'reg-' + Date.now(),
+        name: document.getElementById('inqName').value.trim(),
+        email: document.getElementById('inqEmail').value.trim(),
+        phone: document.getElementById('inqPhone').value.trim(),
+        program: document.getElementById('inqProgram').value,
+        classification: document.getElementById('inqType').value,
+        submittedAt: new Date().toLocaleString('en-PH', { timeZone: 'Asia/Manila' })
+      };
+
+      saveLocalRegistration(record);
+
+      try {
+        if (hasConfiguredGoogleDb()) {
+          await fetch(GOOGLE_DB_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(record)
+          });
+        }
+        closeInquiryModal();
+        e.target.reset();
+        showToast(`Thank you, ${record.name}! Pre-registration for ${record.program} has been saved.`);
+      } catch (err) {
+        closeInquiryModal();
+        e.target.reset();
+        showToast(`Saved locally for ${record.name}. Check database URL if cloud sync is needed.`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
     });
+
+    async function openRegistrationsModal() {
+      if (!isAdmin) return;
+      const modal = document.getElementById('registrationsModal');
+      const list = document.getElementById('registrationsList');
+      const subtitle = document.getElementById('regSourceSubtitle');
+
+      list.innerHTML = `<p class="text-slate-500 text-center py-8">Loading pre-registration records...</p>`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      let records = [];
+      if (hasConfiguredGoogleDb()) {
+        try {
+          const res = await fetch(GOOGLE_DB_URL);
+          records = await res.json();
+          subtitle.textContent = 'Live records from Google Sheets database';
+        } catch (err) {
+          records = getLocalRegistrations();
+          subtitle.textContent = 'Showing local browser backup (check Google Sheets deployment access)';
+        }
+      } else {
+        records = getLocalRegistrations();
+        subtitle.textContent = 'Local browser records (set GOOGLE_DB_URL for cloud Google Sheets sync)';
+      }
+
+      if (!records || !records.length) {
+        list.innerHTML = `<p class="text-slate-500 text-center py-8">Wala pang naka-submit na pre-registration.</p>`;
+        return;
+      }
+
+      list.innerHTML = records.map(r => `
+        <div class="p-4 rounded-xl bg-emc-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-emc-navy dark:text-white">${r.name} <span class="text-xs font-normal text-emc-goldDark dark:text-emc-gold">• ${r.classification}</span></div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${r.program}</div>
+          <div class="text-[11px] text-slate-500 mt-1">${r.email} | ${r.phone} | ${r.submittedAt}</div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function closeRegistrationsModal() {
+      const modal = document.getElementById('registrationsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
     // ===========================================================
     // 9. UTILITIES: TOAST, THEME, MOBILE MENU, REVEAL

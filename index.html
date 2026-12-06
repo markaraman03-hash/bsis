@@ -16,7 +16,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Tailwind Configuration: Classic Academic Navy, Warm Ivory & Brushed Antique Gold -->
+  <!-- Tailwind Configuration -->
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -48,8 +48,6 @@
       overflow-x: hidden;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
-
-    /* Subtle Editorial Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -59,8 +57,6 @@
       opacity: 1;
       transform: translateY(0);
     }
-
-    /* Refined Academic Card Hover */
     .academic-card {
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     }
@@ -68,8 +64,6 @@
       transform: translateY(-4px);
       box-shadow: 0 18px 36px -14px rgba(10, 25, 47, 0.14);
     }
-
-    /* Photo Zoom on Hover */
     .photo-frame img {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -77,8 +71,6 @@
     .tour-card:hover .photo-frame img {
       transform: scale(1.04);
     }
-
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -93,9 +85,7 @@
 </head>
 <body class="bg-emc-ivory text-slate-800 dark:bg-emc-navyDeep dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-emc-gold selection:text-emc-navy">
 
-  <!-- ========================================================= -->
-  <!-- ADMIN EDITING MODE FLOATING BAR (VISIBLE WHEN LOGGED IN)  -->
-  <!-- ========================================================= -->
+  <!-- ADMIN EDITING MODE FLOATING BAR -->
   <div id="adminBanner" class="hidden sticky top-0 z-50 bg-emc-navy text-white border-b-2 border-emc-gold shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
@@ -158,9 +148,7 @@
         <!-- Editable School Crest & Identity -->
         <div class="flex items-center gap-3.5 relative group">
           <a href="#home" class="flex items-center gap-3.5">
-            <div id="navLogoContainer" class="w-12 h-12 rounded-xl bg-emc-navy border border-emc-gold/70 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
-              <!-- Default Crest SVG or Uploaded Custom Logo -->
-            </div>
+            <div id="navLogoContainer" class="w-12 h-12 rounded-xl bg-emc-navy border border-emc-gold/70 flex items-center justify-center overflow-hidden shadow-sm shrink-0"></div>
             <div>
               <span id="navSchoolTitle" class="block font-serif font-bold text-xl sm:text-2xl tracking-tight text-emc-navy dark:text-white leading-none">
                 Eastern Mindoro College, Inc.
@@ -171,7 +159,6 @@
             </div>
           </a>
 
-          <!-- Admin Edit Logo Trigger -->
           <button onclick="openLogoEditor()" class="admin-only hidden ml-1 px-2.5 py-1 rounded-lg bg-emc-gold text-emc-navy text-[11px] font-bold shadow hover:bg-amber-400 transition flex items-center gap-1" title="Change School Logo">
             <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
             <span>Edit Logo</span>
@@ -194,7 +181,7 @@
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           </button>
 
-          <button onclick="openInquiryModal('General Admission')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emc-navy hover:bg-emc-royal text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm transition shadow-sm">
+          <button onclick="openInquiryModal('College')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emc-navy hover:bg-emc-royal text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm transition shadow-sm">
             <span>Apply Online</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </button>
@@ -214,7 +201,7 @@
       <a href="#portals" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-emc-stone dark:hover:bg-slate-800">Digital Portals Hub</a>
       <a href="#admissions" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-emc-stone dark:hover:bg-slate-800">Admissions</a>
       <div class="pt-2 flex gap-2">
-        <button onclick="closeMobileMenu(); openInquiryModal('General Admission')" class="flex-1 py-2.5 rounded-xl bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm">
+        <button onclick="closeMobileMenu(); openInquiryModal('College')" class="flex-1 py-2.5 rounded-xl bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm">
           Online Pre-Registration
         </button>
         <button onclick="closeMobileMenu(); handleAdminNavClick()" class="px-4 py-2.5 rounded-xl border border-emc-gold text-emc-goldDark dark:text-emc-gold font-bold text-sm">
@@ -235,14 +222,11 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- EDITORIAL HERO SECTION                                    -->
-  <!-- ========================================================= -->
+  <!-- EDITORIAL HERO SECTION -->
   <section id="home" class="py-14 sm:py-20 lg:py-24 border-b border-slate-200/80 dark:border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         
-        <!-- Left Editorial Typography -->
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emc-goldDark dark:text-emc-gold">
             <span class="w-8 h-[1.5px] bg-emc-gold"></span>
@@ -268,7 +252,6 @@
             </a>
           </div>
 
-          <!-- Classic Key Figures -->
           <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200 dark:border-white/10">
             <div>
               <div class="font-serif text-3xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold">80+</div>
@@ -285,7 +268,6 @@
           </div>
         </div>
 
-        <!-- Right Editable Campus Spotlight Frame -->
         <div class="lg:col-span-6">
           <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 shadow-xl">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
@@ -317,9 +299,7 @@
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- ACADEMIC DEPARTMENTS & PROGRAMS (WITH EDITABLE PHOTOS)    -->
-  <!-- ========================================================= -->
+  <!-- ACADEMIC DEPARTMENTS & PROGRAMS -->
   <section id="programs" class="py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -336,7 +316,6 @@
           </p>
         </div>
 
-        <!-- Department Filter Tabs -->
         <div class="flex flex-wrap items-center gap-2" id="programTabs">
           <button data-filter="all" class="program-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy transition">
             All Programs
@@ -356,16 +335,11 @@
         </div>
       </div>
 
-      <!-- Department Cards Grid -->
-      <div id="programsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-        <!-- Dynamically rendered from state/localStorage -->
-      </div>
+      <div id="programsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12"></div>
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- INTERACTIVE & EDITABLE CAMPUS TOUR SECTION                -->
-  <!-- ========================================================= -->
+  <!-- INTERACTIVE & EDITABLE CAMPUS TOUR SECTION -->
   <section id="campus-tour" class="py-20 lg:py-28 bg-emc-stone/70 dark:bg-slate-900/60 border-y border-slate-200/90 dark:border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -382,28 +356,18 @@
           </p>
         </div>
 
-        <!-- Admin Only: Add New Campus Tour Stop -->
         <button onclick="openAddFacilityModal()" class="admin-only hidden px-5 py-3 rounded-xl bg-emc-gold text-emc-navy hover:bg-amber-400 font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2 shrink-0">
           <i data-lucide="plus-circle" class="w-4 h-4"></i>
           <span>Add Campus Facility</span>
         </button>
       </div>
 
-      <!-- Featured Interactive Campus Tour Viewer -->
-      <div id="featuredTourViewer" class="mb-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 overflow-hidden shadow-lg reveal">
-        <!-- Rendered dynamically with currently selected facility -->
-      </div>
-
-      <!-- Facility Thumbnails / Cards Grid -->
-      <div id="campusTourGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Rendered dynamically from campusFacilities state -->
-      </div>
+      <div id="featuredTourViewer" class="mb-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 overflow-hidden shadow-lg reveal"></div>
+      <div id="campusTourGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- EMC DIGITAL PORTALS HUB (PROTECTED BY ADMIN MODE)         -->
-  <!-- ========================================================= -->
+  <!-- EMC DIGITAL PORTALS HUB -->
   <section id="portals" class="py-20 lg:py-28 bg-emc-navy text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -421,13 +385,11 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-          <!-- Visible only when Admin is logged in -->
           <button onclick="openPortalManager()" class="admin-only hidden px-5 py-2.5 rounded-xl bg-emc-gold text-emc-navy hover:bg-amber-400 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
             <i data-lucide="settings-2" class="w-4 h-4"></i>
             <span>Manage Portal Links</span>
           </button>
 
-          <!-- Visible when logged out so admin knows how to edit -->
           <button id="portalLockHintBtn" onclick="openLoginModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 text-xs font-semibold flex items-center gap-2 transition">
             <i data-lucide="lock" class="w-3.5 h-3.5 text-emc-gold"></i>
             <span>Admin Login to Edit Links</span>
@@ -435,7 +397,6 @@
         </div>
       </div>
 
-      <!-- Category Filter -->
       <div class="flex flex-wrap items-center gap-2 mb-8">
         <button onclick="filterPortals('all')" class="portal-filter active px-4 py-1.5 rounded-lg text-xs font-bold bg-emc-gold text-emc-navy transition">All Portals</button>
         <button onclick="filterPortals('Students')" class="portal-filter px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Students</button>
@@ -444,16 +405,11 @@
         <button onclick="filterPortals('Admissions')" class="portal-filter px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Admissions</button>
       </div>
 
-      <!-- Portals Grid -->
-      <div id="portalsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="portalsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- ADMISSIONS & PRE-REGISTRATION                             -->
-  <!-- ========================================================= -->
+  <!-- ADMISSIONS & PRE-REGISTRATION -->
   <section id="admissions" class="py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-8 sm:p-12 lg:p-14 shadow-sm reveal">
@@ -467,10 +423,9 @@
               Enrollment Requirements & Guidelines
             </h2>
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-              Review the documentary requirements for your academic level before submitting your online pre-registration form.
+              Review the documentary requirements for your academic level before submitting your online Student Profile & Pre-Registration form.
             </p>
 
-            <!-- Checklist Tabs -->
             <div class="pt-2">
               <div class="flex flex-wrap gap-2 mb-4">
                 <button onclick="showReqTab('basic')" id="reqBtn-basic" class="req-tab px-4 py-2 rounded-xl text-xs font-bold bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy transition">
@@ -484,23 +439,31 @@
                 </button>
               </div>
 
-              <div id="reqContent" class="p-5 rounded-xl bg-emc-ivory dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-3">
-                <!-- Populated by JS -->
-              </div>
+              <div id="reqContent" class="p-5 rounded-xl bg-emc-ivory dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-3"></div>
             </div>
           </div>
 
           <div class="lg:col-span-5">
             <div class="rounded-2xl bg-emc-navy text-white p-7 sm:p-8 border border-emc-gold/40 space-y-5">
-              <h3 class="font-serif font-bold text-2xl text-white">Online Pre-Registration</h3>
+              <h3 class="font-serif font-bold text-2xl text-white">Online Student Profile & Pre-Registration</h3>
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Reserve your admission slot for Academic Year 2026–2027. Our Registrar and Admissions Office will confirm your schedule via email or SMS.
+                Select your academic level below to open the official Student Profile registration form for Academic Year 2026–2027.
               </p>
 
-              <button onclick="openInquiryModal('General Admission')" class="w-full py-3.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-sm flex items-center justify-center gap-2 transition">
-                <span>Start Pre-Registration Form</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </button>
+              <div class="space-y-2.5">
+                <button onclick="openInquiryModal('Elementary / Junior High School')" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs sm:text-sm flex items-center justify-between transition">
+                  <span>Elementary / Junior High School</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-emc-gold"></i>
+                </button>
+                <button onclick="openInquiryModal('Senior High School')" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs sm:text-sm flex items-center justify-between transition">
+                  <span>Senior High School (SHS)</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-emc-gold"></i>
+                </button>
+                <button onclick="openInquiryModal('College')" class="w-full py-3.5 px-4 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs sm:text-sm flex items-center justify-between transition">
+                  <span>College Degree Programs</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </div>
 
               <div class="pt-4 border-t border-white/10 text-xs text-slate-300 space-y-1">
                 <div class="font-semibold text-emc-gold">Office Hours</div>
@@ -515,18 +478,14 @@
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- FOOTER                                                    -->
-  <!-- ========================================================= -->
+  <!-- FOOTER -->
   <footer class="bg-emc-navyDeep text-slate-300 border-t border-white/10 pt-16 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
         
         <div class="space-y-4">
           <div class="flex items-center gap-3">
-            <div id="footerLogoContainer" class="w-10 h-10 rounded-xl bg-emc-navy border border-emc-gold/70 flex items-center justify-center overflow-hidden shrink-0">
-              <!-- Synced with Logo -->
-            </div>
+            <div id="footerLogoContainer" class="w-10 h-10 rounded-xl bg-emc-navy border border-emc-gold/70 flex items-center justify-center overflow-hidden shrink-0"></div>
             <div>
               <div id="footerSchoolTitle" class="font-serif font-bold text-white text-lg leading-tight">Eastern Mindoro College</div>
               <div class="text-[11px] text-emc-gold uppercase tracking-wider">Bongabong, Oriental Mindoro</div>
@@ -591,9 +550,7 @@
     </div>
   </footer>
 
-  <!-- ========================================================= -->
-  <!-- MODAL A: ADMIN LOGIN MODAL                                -->
-  <!-- ========================================================= -->
+  <!-- MODAL A: ADMIN LOGIN MODAL -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
       <div class="bg-emc-navy p-6 text-white flex items-center justify-between border-b border-emc-gold/30">
@@ -633,9 +590,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL B: EDIT SCHOOL LOGO & BRANDING MODAL                -->
-  <!-- ========================================================= -->
+  <!-- MODAL B: EDIT SCHOOL LOGO & BRANDING MODAL -->
   <div id="logoEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
       <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
@@ -687,9 +642,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL B2: EDIT HERO / CAMPUS SPOTLIGHT MODAL              -->
-  <!-- ========================================================= -->
+  <!-- MODAL B2: EDIT HERO / CAMPUS SPOTLIGHT MODAL -->
   <div id="spotlightEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
       <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
@@ -731,7 +684,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold mb-1">Destination Link (e.g. #campus-tour or https://...)</label>
+          <label class="block text-xs font-bold mb-1">Destination Link</label>
           <input type="text" id="spotlightLinkInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
         </div>
 
@@ -745,9 +698,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL C: EDIT DEPARTMENT / PROGRAM PHOTO & DETAILS        -->
-  <!-- ========================================================= -->
+  <!-- MODAL C: EDIT DEPARTMENT / PROGRAM PHOTO & DETAILS -->
   <div id="editProgramModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
       <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
@@ -768,7 +719,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold mb-1">Upload Department Photo (Students / Lab / Activities)</label>
+          <label class="block text-xs font-bold mb-1">Upload Department Photo</label>
           <input type="file" id="editProgFileInput" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emc-navy file:text-white hover:file:bg-emc-royal cursor-pointer" />
         </div>
 
@@ -802,9 +753,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL D: EDIT / ADD CAMPUS TOUR FACILITY MODAL            -->
-  <!-- ========================================================= -->
+  <!-- MODAL D: EDIT / ADD CAMPUS TOUR FACILITY MODAL -->
   <div id="facilityEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
       <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
@@ -822,7 +771,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold mb-1">Upload Facility Photo (Admin Building, Library, ComLab, etc.)</label>
+          <label class="block text-xs font-bold mb-1">Upload Facility Photo</label>
           <input type="file" id="facilityFileInput" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emc-navy file:text-white hover:file:bg-emc-royal cursor-pointer" />
         </div>
 
@@ -834,17 +783,17 @@
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold mb-1">Facility Name *</label>
-            <input type="text" id="facilityNameInput" required placeholder="e.g., Computer Laboratory (ComLab)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+            <input type="text" id="facilityNameInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold mb-1">Building / Zone Tag *</label>
-            <input type="text" id="facilityZoneInput" required placeholder="e.g., IT & Academic Wing" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+            <input type="text" id="facilityZoneInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-bold mb-1">Facility Description *</label>
-          <textarea id="facilityDescInput" rows="3" required placeholder="Describe the equipment, capacity, and purpose of this facility..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+          <textarea id="facilityDescInput" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
         </div>
 
         <div class="flex justify-end gap-3 pt-2">
@@ -857,9 +806,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL E: PROGRAM CURRICULUM DETAILS MODAL                 -->
-  <!-- ========================================================= -->
+  <!-- MODAL E: PROGRAM CURRICULUM DETAILS MODAL -->
   <div id="programModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
       <div class="relative h-48 sm:h-56 w-full bg-emc-navy">
@@ -906,9 +853,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL F: PORTALS MANAGER MODAL (ADMIN ONLY)               -->
-  <!-- ========================================================= -->
+  <!-- MODAL F: PORTALS MANAGER MODAL -->
   <div id="portalManagerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
       <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
@@ -966,83 +911,440 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL G: ONLINE ADMISSION PRE-REGISTRATION                -->
+  <!-- MODAL G: STUDENT PROFILE PRE-REGISTRATION (NEW LAYOUT)    -->
   <!-- ========================================================= -->
-  <div id="inquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
-      <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
-        <div>
-          <h3 class="font-serif text-xl font-bold">Online Pre-Registration</h3>
-          <p class="text-xs text-emc-goldSoft">Eastern Mindoro College, Inc.</p>
+  <div id="inquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-emc-navyDeep/85 backdrop-blur-sm">
+    <div class="bg-[#F8F9FA] dark:bg-slate-900 border border-slate-300 dark:border-emc-gold/40 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+      
+      <!-- Top Bar with Close Button -->
+      <div class="bg-emc-navy px-5 py-3.5 text-white flex items-center justify-between border-b border-emc-gold/30 shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-text" class="w-4 h-4 text-emc-gold"></i>
+          <span class="text-xs font-bold uppercase tracking-wider text-emc-goldSoft">Eastern Mindoro College, Inc. • Online Registration</span>
         </div>
-        <button onclick="closeInquiryModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+        <button onclick="closeInquiryModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <form id="inquiryForm" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-bold mb-1">Applicant Full Name *</label>
-          <input type="text" id="inqName" required placeholder="Juan Dela Cruz" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
-        </div>
+      <!-- Scrollable Form Body matching Student Profile Screenshots -->
+      <div class="overflow-y-auto p-4 sm:p-8 space-y-6">
+        
+        <!-- Centered Header + Education Level Selector Tabs -->
+        <div class="text-center space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white uppercase">
+            STUDENT PROFILE
+          </h2>
+          <p id="profileLevelSubtitle" class="text-base sm:text-lg font-bold text-slate-800 dark:text-emc-gold">
+            College
+          </p>
 
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold mb-1">Email Address *</label>
-            <input type="email" id="inqEmail" required placeholder="student@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          <!-- Level Switcher Pills -->
+          <div class="inline-flex flex-wrap justify-center gap-1.5 pt-2">
+            <button type="button" onclick="setProfileLevel('Elementary / Junior High School')" id="lvlTab-basic" class="profile-lvl-tab px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+              Elementary / Junior High
+            </button>
+            <button type="button" onclick="setProfileLevel('Senior High School')" id="lvlTab-shs" class="profile-lvl-tab px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+              Senior High School
+            </button>
+            <button type="button" onclick="setProfileLevel('College')" id="lvlTab-college" class="profile-lvl-tab px-3 py-1.5 rounded-lg text-xs font-bold border border-emc-navy bg-emc-navy text-white transition">
+              College
+            </button>
           </div>
-          <div>
-            <label class="block text-xs font-bold mb-1">Mobile Number *</label>
-            <input type="tel" id="inqPhone" required placeholder="09XX-XXX-XXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <form id="inquiryForm" class="space-y-6">
+          <input type="hidden" id="profileEducationLevel" value="College" />
+
+          <!-- SECTION 1: SELECT STUDENT STATUS -->
+          <div class="bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-[#424242] dark:bg-slate-950 text-white px-4 py-2.5 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+              SELECT STUDENT STATUS ( <span class="text-rose-400">*</span> ARE REQUIRED)
+            </div>
+            <div class="p-4 sm:p-6">
+              <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 sm:p-5 space-y-4">
+                
+                <!-- Radio Buttons -->
+                <div class="space-y-2 text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-300">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="studentStatus" value="NEW STUDENT" checked class="w-4 h-4 accent-emerald-700" />
+                    <span>NEW STUDENT</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="studentStatus" value="TRANSFEREE" class="w-4 h-4 accent-emerald-700" />
+                    <span>TRANSFEREE</span>
+                  </label>
+                  <label id="crossEnrolleeOption" class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="studentStatus" value="CROSS ENROLLEE" class="w-4 h-4 accent-emerald-700" />
+                    <span>CROSS ENROLLEE</span>
+                  </label>
+                </div>
+
+                <!-- Dynamic Fields per Education Level -->
+                <!-- A. ELEMENTARY / JHS FIELDS -->
+                <div id="statusFieldsBasic" class="hidden grid sm:grid-cols-2 gap-4 pt-1">
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Grade Level: <span class="text-rose-600">*</span></label>
+                    <select id="basicGradeSelect" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                      <option value="">Select Grade</option>
+                      <option value="Kindergarten">Kindergarten</option>
+                      <option value="Grade 1">Grade 1</option>
+                      <option value="Grade 2">Grade 2</option>
+                      <option value="Grade 3">Grade 3</option>
+                      <option value="Grade 4">Grade 4</option>
+                      <option value="Grade 5">Grade 5</option>
+                      <option value="Grade 6">Grade 6</option>
+                      <option value="Grade 7">Grade 7</option>
+                      <option value="Grade 8">Grade 8</option>
+                      <option value="Grade 9">Grade 9</option>
+                      <option value="Grade 10">Grade 10</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Learners Reference Number (LRN):</label>
+                    <input type="text" id="basicLrnInput" maxlength="12" placeholder="12-digit LRN" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                </div>
+
+                <!-- B. SENIOR HIGH SCHOOL FIELDS -->
+                <div id="statusFieldsShs" class="hidden space-y-4 pt-1">
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Grade Level: <span class="text-rose-600">*</span></label>
+                      <select id="shsGradeSelect" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                        <option value="">Select Grade</option>
+                        <option value="Grade 11">Grade 11</option>
+                        <option value="Grade 12">Grade 12</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Learners Reference Number (LRN):</label>
+                      <input type="text" id="shsLrnInput" maxlength="12" placeholder="12-digit LRN" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                    </div>
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Track: <span class="text-rose-600">*</span></label>
+                      <select id="shsTrackSelect" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                        <option value="Academic Track">Academic Track</option>
+                        <option value="TVL Track">TVL Track</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Strand: <span class="text-rose-600">*</span></label>
+                      <select id="shsStrandSelect" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                        <option value="">Select Strand</option>
+                        <option value="STEM (Science, Technology, Engineering & Math)">STEM</option>
+                        <option value="HUMSS (Humanities & Social Sciences)">HUMSS</option>
+                        <option value="ABM (Accountancy, Business & Management)">ABM</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- C. COLLEGE FIELDS -->
+                <div id="statusFieldsCollege" class="grid sm:grid-cols-2 gap-4 pt-1">
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Course: <span class="text-rose-600">*</span></label>
+                    <select id="collegeCourseSelect" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                      <option value="">Select Course</option>
+                      <option value="BSIS - BS in Information Systems">BSIS - BS in Information Systems</option>
+                      <option value="BSCRIM - BS in Criminology">BSCRIM - BS in Criminology</option>
+                      <option value="BSBA - Financial Management">BSBA - Financial Management</option>
+                      <option value="BSBA - Marketing Management">BSBA - Marketing Management</option>
+                      <option value="BSED - Bachelor of Secondary Education">BSED - Bachelor of Secondary Education</option>
+                      <option value="BEED - Bachelor of Elementary Education">BEED - Bachelor of Elementary Education</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Major / Year Level: <span class="text-rose-600">*</span></label>
+                    <select id="collegeMajorYearSelect" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                      <option value="1st Year - None">1st Year (No Major / General)</option>
+                      <option value="2nd Year">2nd Year</option>
+                      <option value="3rd Year">3rd Year</option>
+                      <option value="4th Year">4th Year</option>
+                    </select>
+                  </div>
+                </div>
+
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">Department / Degree Program *</label>
-          <select id="inqProgram" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">
-            <option value="General Admission">Select Department / Program...</option>
-            <optgroup label="Basic Education">
-              <option value="Elementary Department (K-6)">Elementary Department (K–6)</option>
-              <option value="Junior High School (Grades 7-10)">Junior High School (Grades 7–10)</option>
-            </optgroup>
-            <optgroup label="Senior High School (SHS)">
-              <option value="SHS - STEM">SHS – STEM Strand</option>
-              <option value="SHS - HUMSS">SHS – HUMSS Strand</option>
-              <option value="SHS - ABM">SHS – ABM Strand</option>
-            </optgroup>
-            <optgroup label="College Degree Programs">
-              <option value="BSIS - BS in Information Systems">BSIS – BS in Information Systems</option>
-              <option value="BSBA - Financial & Marketing Management">BSBA – Financial & Marketing Management</option>
-              <option value="BSCRIM - BS in Criminology">BSCRIM – BS in Criminology</option>
-              <option value="BSED & BEED - Teacher Education">BSED & BEED – Teacher Education</option>
-            </optgroup>
-          </select>
-        </div>
+          <!-- SECTION 2: STUDENT'S PERSONAL INFORMATION -->
+          <div class="bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-[#424242] dark:bg-slate-950 text-white px-4 py-2.5 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+              STUDENT'S PERSONAL INFORMATION
+            </div>
+            <div class="p-4 sm:p-6">
+              <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 sm:p-5 space-y-4">
+                
+                <!-- Name Grid -->
+                <div class="grid sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Last Name: <span class="text-rose-600">*</span></label>
+                    <input type="text" id="spLastName" required placeholder="Dela Cruz" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">First Name: <span class="text-rose-600">*</span></label>
+                    <input type="text" id="spFirstName" required placeholder="Juan" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Middle Name:</label>
+                    <input type="text" id="spMiddleName" placeholder="Santos" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Extension Name:</label>
+                    <input type="text" id="spExtName" placeholder="Jr., III, etc. (Optional)" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                </div>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">Applicant Classification</label>
-          <select id="inqType" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">
-            <option value="New Student / Incoming Freshman">New Student / Incoming Freshman</option>
-            <option value="Transferee">Transferee</option>
-            <option value="Returning Student">Returning EMC Student</option>
-          </select>
-        </div>
+                <!-- Cascaded Address matching screenshot -->
+                <div class="space-y-2.5">
+                  <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200">Address: <span class="text-rose-600">*</span></label>
+                  <select id="spProvince" required class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                    <option value="ORIENTAL MINDORO">ORIENTAL MINDORO</option>
+                    <option value="OCCIDENTAL MINDORO">OCCIDENTAL MINDORO</option>
+                    <option value="OTHER PROVINCE">OTHER PROVINCE</option>
+                  </select>
+                  <select id="spMunicipality" required class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                    <option value="BONGABONG">BONGABONG</option>
+                    <option value="ROXAS">ROXAS</option>
+                    <option value="MANSALAY">MANSALAY</option>
+                    <option value="BULALACAO">BULALACAO</option>
+                    <option value="BANSUD">BANSUD</option>
+                    <option value="GLORIA">GLORIA</option>
+                    <option value="PINAMALAYAN">PINAMALAYAN</option>
+                    <option value="SOCORRO">SOCORRO</option>
+                    <option value="POLA">POLA</option>
+                    <option value="VICTORIA">VICTORIA</option>
+                    <option value="NAUJAN">NAUJAN</option>
+                    <option value="CALAPAN CITY">CALAPAN CITY</option>
+                    <option value="BACO">BACO</option>
+                    <option value="SAN TEODORO">SAN TEODORO</option>
+                    <option value="PUERTO GALERA">PUERTO GALERA</option>
+                  </select>
+                  <select id="spBarangay" required class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                    <option value="">Select Barangay</option>
+                    <option value="Anilao">Anilao</option>
+                    <option value="Aplaya">Aplaya</option>
+                    <option value="Bagumbayan I">Bagumbayan I</option>
+                    <option value="Bagumbayan II">Bagumbayan II</option>
+                    <option value="Batangan">Batangan</option>
+                    <option value="Bukal">Bukal</option>
+                    <option value="Camantigue">Camantigue</option>
+                    <option value="Carmundo">Carmundo</option>
+                    <option value="Cawayan">Cawayan</option>
+                    <option value="Dayhagan">Dayhagan</option>
+                    <option value="Formon">Formon</option>
+                    <option value="Hagan">Hagan</option>
+                    <option value="Hagupit">Hagupit</option>
+                    <option value="Ipil">Ipil</option>
+                    <option value="Kaligtasan">Kaligtasan</option>
+                    <option value="Labasan">Labasan</option>
+                    <option value="Labonan">Labonan</option>
+                    <option value="Libertad">Libertad</option>
+                    <option value="Lisap">Lisap</option>
+                    <option value="Luna">Luna</option>
+                    <option value="Malitbog">Malitbog</option>
+                    <option value="Mapang">Mapang</option>
+                    <option value="Masaguisi">Masaguisi</option>
+                    <option value="Mina de Oro">Mina de Oro</option>
+                    <option value="Morente">Morente</option>
+                    <option value="Ogbot">Ogbot</option>
+                    <option value="Orconuma">Orconuma</option>
+                    <option value="Poblacion">Poblacion</option>
+                    <option value="Polusahi">Polusahi</option>
+                    <option value="Sagana">Sagana</option>
+                    <option value="San Isidro">San Isidro</option>
+                    <option value="San Jose">San Jose</option>
+                    <option value="San Juan">San Juan</option>
+                    <option value="Santa Cruz">Santa Cruz</option>
+                    <option value="Sigange">Sigange</option>
+                    <option value="Tawas">Tawas</option>
+                    <option value="Other Barangay">Other Barangay (Specify in Sitio)</option>
+                  </select>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <input type="text" id="spSitio" placeholder="Sitio / Street / House No." class="col-span-2 px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                    <input type="text" id="spZipCode" value="5211" placeholder="Zip Code" class="px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-emc-navy hover:bg-emc-royal text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm transition">
-          Submit Pre-Registration
-        </button>
-      </form>
+                <!-- Demographics & Contact -->
+                <div class="grid sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Date of Birth: <span class="text-rose-600">*</span></label>
+                    <input type="date" id="spDob" required class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Place of Birth: <span class="text-rose-600">*</span></label>
+                    <input type="text" id="spPob" required placeholder="Bongabong, Oriental Mindoro" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Sex: <span class="text-rose-600">*</span></label>
+                    <select id="spSex" required class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                      <option value="">Select Sex</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Civil Status: <span class="text-rose-600">*</span></label>
+                    <select id="spCivilStatus" required class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                      <option value="Single">Single</option>
+                      <option value="Married">Married</option>
+                      <option value="Widowed">Widowed</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Religion:</label>
+                    <input type="text" id="spReligion" placeholder="Roman Catholic, etc." class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Citizenship: <span class="text-rose-600">*</span></label>
+                    <input type="text" id="spCitizenship" value="Filipino" required class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Email Address: <span class="text-rose-600">*</span></label>
+                    <input type="email" id="inqEmail" required placeholder="student@email.com" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Mobile Number: <span class="text-rose-600">*</span></label>
+                    <input type="tel" id="inqPhone" required placeholder="09XX-XXX-XXXX" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: EDUCATIONAL BACKGROUND -->
+          <div class="bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-[#424242] dark:bg-slate-950 text-white px-4 py-2.5 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+              EDUCATIONAL BACKGROUND
+            </div>
+            <div class="p-4 sm:p-6">
+              <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 sm:p-5 space-y-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">School Last Attended: <span class="text-rose-600">*</span></label>
+                  <input type="text" id="spLastSchool" required placeholder="Name of Previous School" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                </div>
+                <div class="grid sm:grid-cols-3 gap-3.5">
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">School Address:</label>
+                    <input type="text" id="spLastSchoolAddress" placeholder="Municipality / Province" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">School Year / Graduated:</label>
+                    <input type="text" id="spYearGraduated" placeholder="e.g., 2025-2026" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 4: FAMILY BACKGROUND -->
+          <div class="bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-[#424242] dark:bg-slate-950 text-white px-4 py-2.5 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+              FAMILY BACKGROUND
+            </div>
+            <div class="p-4 sm:p-6 space-y-4">
+              <!-- Father -->
+              <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 space-y-3">
+                <div class="grid sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Father's Full Name:</label>
+                    <input type="text" id="spFatherName" placeholder="Full Name" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Occupation:</label>
+                    <input type="text" id="spFatherOccupation" placeholder="Occupation" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Contact Number:</label>
+                    <input type="tel" id="spFatherContact" placeholder="09XX-XXX-XXXX" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mother -->
+              <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 space-y-3">
+                <div class="grid sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Mother's Maiden Name:</label>
+                    <input type="text" id="spMotherName" placeholder="Full Maiden Name" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Occupation:</label>
+                    <input type="text" id="spMotherOccupation" placeholder="Occupation" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Contact Number:</label>
+                    <input type="tel" id="spMotherContact" placeholder="09XX-XXX-XXXX" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Guardian -->
+              <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 space-y-3">
+                <div class="grid sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Guardian's Name (if applicable):</label>
+                    <input type="text" id="spGuardianName" placeholder="Full Name" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Relationship:</label>
+                    <input type="text" id="spGuardianRelation" placeholder="e.g., Aunt, Grandparent" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Contact Number:</label>
+                    <input type="tel" id="spGuardianContact" placeholder="09XX-XXX-XXXX" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 5: EMERGENCY CONTACT -->
+          <div class="bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-[#424242] dark:bg-slate-950 text-white px-4 py-2.5 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+              IN CASE OF EMERGENCY, PERSON TO BE NOTIFIED
+            </div>
+            <div class="p-4 sm:p-6">
+              <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 sm:p-5 grid sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Name: <span class="text-rose-600">*</span></label>
+                  <input type="text" id="spEmergencyName" required placeholder="Full Name" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Relationship: <span class="text-rose-600">*</span></label>
+                  <input type="text" id="spEmergencyRelation" required placeholder="Parent / Guardian / Spouse" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Address: <span class="text-rose-600">*</span></label>
+                  <input type="text" id="spEmergencyAddress" required placeholder="Complete Address" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Contact Number: <span class="text-rose-600">*</span></label>
+                  <input type="tel" id="spEmergencyPhone" required placeholder="09XX-XXX-XXXX" class="w-full px-3 py-2 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-emc-navy hover:bg-emc-royal text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm tracking-wide uppercase shadow-md transition">
+            Submit Student Profile & Pre-Registration
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL H: PRE-REGISTRATION DATABASE RECORDS (ADMIN ONLY)     -->
-  <!-- ========================================================= -->
+  <!-- MODAL H: PRE-REGISTRATION DATABASE RECORDS (ADMIN ONLY) -->
   <div id="registrationsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
       <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
         <div>
-          <h3 class="font-serif text-xl font-bold">Pre-Registration Records</h3>
+          <h3 class="font-serif text-xl font-bold">Student Profile & Pre-Registration Records</h3>
           <p id="regSourceSubtitle" class="text-xs text-slate-300">Database & local backup records</p>
         </div>
         <button onclick="closeRegistrationsModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
@@ -1056,15 +1358,13 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ========================================================= -->
-  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
-  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
   <script>
-    // PALITAN ITO NG IYONG GOOGLE APPS SCRIPT WEB APP URL
-    const GOOGLE_DB_URL = "https://script.google.com/macros/s/AKfycbybnDDXL_6MwBTcKheYJaDyKAFNIyrem0q5eZWaDu8Y91wCmn285j4pLdgYdR9e7is/exec";
+    // PALITAN ITO NG IYONG BAGONG GOOGLE APPS SCRIPT WEB APP URL
+    const GOOGLE_DB_URL = "https://script.google.com/macros/s/AKfycby062dpKKmH1DQl_EYFIMi0AxR8i0DTH9YqNQfqB2MnqU8nQ_JuCVA3kIYU7pfZSkE/exec";
 
     // ===========================================================
-    // 1. CLIENT-SIDE IMAGE COMPRESSION (PREVENTS LOCALSTORAGE FULL)
+    // 1. CLIENT-SIDE IMAGE COMPRESSION
     // ===========================================================
     function compressImageFile(file, maxWidth = 960, quality = 0.78) {
       return new Promise((resolve, reject) => {
@@ -1075,18 +1375,15 @@
             const canvas = document.createElement('canvas');
             let width = img.width;
             let height = img.height;
-
             if (width > maxWidth) {
               height = Math.round((height * maxWidth) / width);
               width = maxWidth;
             }
-
             canvas.width = width;
             canvas.height = height;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve(dataUrl);
+            resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = reject;
           img.src = event.target.result;
@@ -1124,11 +1421,8 @@
     }
 
     function handleAdminNavClick() {
-      if (isAdmin) {
-        logoutAdmin();
-      } else {
-        openLoginModal();
-      }
+      if (isAdmin) logoutAdmin();
+      else openLoginModal();
     }
 
     function openLoginModal() {
@@ -1158,7 +1452,7 @@
         renderCampusTour();
         renderPortals();
         updateAdminUI();
-        showToast('Admin Editing Mode enabled. You can now edit photos, logo, spotlight, and campus tour.');
+        showToast('Admin Editing Mode enabled.');
       } else {
         document.getElementById('loginErrorMsg').classList.remove('hidden');
       }
@@ -1372,11 +1666,8 @@
       const urlVal = document.getElementById('spotlightUrlInput').value.trim();
 
       let finalImage = spotlightState.image;
-      if (previewImg.dataset.pendingImage) {
-        finalImage = previewImg.dataset.pendingImage;
-      } else if (urlVal) {
-        finalImage = urlVal;
-      }
+      if (previewImg.dataset.pendingImage) finalImage = previewImg.dataset.pendingImage;
+      else if (urlVal) finalImage = urlVal;
 
       spotlightState = {
         image: finalImage,
@@ -1398,7 +1689,7 @@
     });
 
     // ===========================================================
-    // 4. EDITABLE DEPARTMENTS & PROGRAMS (BSIS, BSCRIM, ETC.)
+    // 4. EDITABLE DEPARTMENTS & PROGRAMS
     // ===========================================================
     const defaultPrograms = [
       {
@@ -1563,14 +1854,11 @@
     function renderPrograms(filter = 'all') {
       currentProgramFilter = filter;
       const grid = document.getElementById('programsGrid');
-      const filtered = filter === 'all'
-        ? programsList
-        : programsList.filter(p => p.category === filter);
+      const filtered = filter === 'all' ? programsList : programsList.filter(p => p.category === filter);
 
       grid.innerHTML = filtered.map(prog => `
         <article class="academic-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-white/10 overflow-hidden flex flex-col justify-between shadow-sm">
           <div>
-            <!-- Department Photo Header -->
             <div class="photo-frame relative aspect-[16/10] w-full overflow-hidden bg-slate-200 dark:bg-slate-800 border-b border-slate-100 dark:border-white/10">
               <img src="${prog.image}" alt="${prog.title}" class="w-full h-full object-cover" />
               <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-emc-navy/90 text-emc-gold font-bold text-xs tracking-wide backdrop-blur-sm">
@@ -1615,7 +1903,6 @@
       lucide.createIcons();
     }
 
-    // Filter Tabs
     document.querySelectorAll('.program-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.program-tab').forEach(b => {
@@ -1633,11 +1920,9 @@
       if (btn) btn.click();
     }
 
-    // Admin Edit Program Photo & Details
     function openEditProgramModal(id) {
       const prog = programsList.find(p => p.id === id);
       if (!prog) return;
-
       document.getElementById('editProgId').value = prog.id;
       document.getElementById('editProgBadgeLabel').textContent = `${prog.code} • ${prog.levelLabel}`;
       document.getElementById('editProgPreviewImg').src = prog.image;
@@ -1681,11 +1966,8 @@
       const previewImg = document.getElementById('editProgPreviewImg');
       const urlInput = document.getElementById('editProgUrlInput').value.trim();
 
-      if (previewImg.dataset.pendingImage) {
-        programsList[idx].image = previewImg.dataset.pendingImage;
-      } else if (urlInput) {
-        programsList[idx].image = urlInput;
-      }
+      if (previewImg.dataset.pendingImage) programsList[idx].image = previewImg.dataset.pendingImage;
+      else if (urlInput) programsList[idx].image = urlInput;
 
       programsList[idx].title = document.getElementById('editProgTitleInput').value.trim();
       programsList[idx].subtitle = document.getElementById('editProgSubtitleInput').value.trim();
@@ -1697,7 +1979,6 @@
       showToast(`Updated ${programsList[idx].code} department photo and details.`);
     });
 
-    // Program Curriculum View Modal
     function openProgramModal(id) {
       const prog = programsList.find(p => p.id === id);
       if (!prog) return;
@@ -1734,7 +2015,7 @@
     }
 
     // ===========================================================
-    // 5. EDITABLE INTERACTIVE CAMPUS TOUR (ADMIN BLDG, LIBRARY, COMLAB)
+    // 5. EDITABLE INTERACTIVE CAMPUS TOUR
     // ===========================================================
     const defaultCampusFacilities = [
       {
@@ -1898,7 +2179,6 @@
     function openEditFacilityModal(id) {
       const fac = campusFacilities.find(f => f.id === id);
       if (!fac) return;
-
       document.getElementById('facilityModalHeading').textContent = 'Edit Campus Facility';
       document.getElementById('facilityIdInput').value = fac.id;
       document.getElementById('facilityPreviewImg').src = fac.image;
@@ -1917,8 +2197,7 @@
     function openAddFacilityModal() {
       document.getElementById('facilityModalHeading').textContent = 'Add New Campus Tour Facility';
       document.getElementById('facilityIdInput').value = '';
-      const fallbackImg = 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80';
-      document.getElementById('facilityPreviewImg').src = fallbackImg;
+      document.getElementById('facilityPreviewImg').src = 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80';
       delete document.getElementById('facilityPreviewImg').dataset.pendingImage;
       document.getElementById('facilityFileInput').value = '';
       document.getElementById('facilityUrlInput').value = '';
@@ -1960,17 +2239,12 @@
       const desc = document.getElementById('facilityDescInput').value.trim();
 
       let finalImage = previewImg.src;
-      if (previewImg.dataset.pendingImage) {
-        finalImage = previewImg.dataset.pendingImage;
-      } else if (urlVal) {
-        finalImage = urlVal;
-      }
+      if (previewImg.dataset.pendingImage) finalImage = previewImg.dataset.pendingImage;
+      else if (urlVal) finalImage = urlVal;
 
       if (id) {
         const idx = campusFacilities.findIndex(f => f.id === id);
-        if (idx !== -1) {
-          campusFacilities[idx] = { ...campusFacilities[idx], name, zone, desc, image: finalImage };
-        }
+        if (idx !== -1) campusFacilities[idx] = { ...campusFacilities[idx], name, zone, desc, image: finalImage };
         showToast(`Updated "${name}" in Campus Tour.`);
       } else {
         const newId = 'fac-' + Date.now();
@@ -1986,16 +2260,14 @@
 
     function deleteFacility(id) {
       campusFacilities = campusFacilities.filter(f => f.id !== id);
-      if (selectedFacilityId === id && campusFacilities.length > 0) {
-        selectedFacilityId = campusFacilities[0].id;
-      }
+      if (selectedFacilityId === id && campusFacilities.length > 0) selectedFacilityId = campusFacilities[0].id;
       saveCampusTour();
       renderCampusTour();
       showToast('Campus tour stop removed.');
     }
 
     // ===========================================================
-    // 6. DIGITAL PORTALS HUB (ADMIN PROTECTED)
+    // 6. DIGITAL PORTALS HUB
     // ===========================================================
     const defaultPortals = [
       {
@@ -2068,9 +2340,7 @@
 
     function renderPortals() {
       const grid = document.getElementById('portalsGrid');
-      const filtered = currentPortalCategory === 'all'
-        ? portals
-        : portals.filter(p => p.category === currentPortalCategory);
+      const filtered = currentPortalCategory === 'all' ? portals : portals.filter(p => p.category === currentPortalCategory);
 
       grid.innerHTML = filtered.map(portal => {
         const isInternal = portal.url.startsWith('#');
@@ -2086,11 +2356,9 @@
                   ${portal.category}
                 </span>
               </div>
-
               <h3 class="font-bold text-lg text-white">${portal.name}</h3>
               <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${portal.desc}</p>
             </div>
-
             <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between gap-2">
               <span class="text-[11px] text-slate-400 truncate max-w-[170px]">${portal.url}</span>
               <a href="${portal.url}" ${targetAttr} class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs transition">
@@ -2101,7 +2369,6 @@
           </div>
         `;
       }).join('');
-
       lucide.createIcons();
     }
 
@@ -2120,10 +2387,7 @@
     }
 
     function openPortalManager() {
-      if (!isAdmin) {
-        openLoginModal();
-        return;
-      }
+      if (!isAdmin) return openLoginModal();
       renderManagePortalsList();
       const modal = document.getElementById('portalManagerModal');
       modal.classList.remove('hidden');
@@ -2161,18 +2425,9 @@
       const category = document.getElementById('portalCategoryInput').value;
       const url = document.getElementById('portalUrlInput').value.trim();
       const desc = document.getElementById('portalDescInput').value.trim();
-
       if (!name || !url) return;
 
-      portals.unshift({
-        id: 'custom-' + Date.now(),
-        name,
-        category,
-        url,
-        desc,
-        icon: 'globe'
-      });
-
+      portals.unshift({ id: 'custom-' + Date.now(), name, category, url, desc, icon: 'globe' });
       savePortalsToStorage();
       renderPortals();
       renderManagePortalsList();
@@ -2189,9 +2444,6 @@
       showToast('Portal link removed.');
     }
 
-    // ===========================================================
-    // 7. RESET ALL SITE CUSTOMIZATIONS (ADMIN)
-    // ===========================================================
     function confirmResetAll() {
       localStorage.removeItem('emc_branding_v2');
       localStorage.removeItem('emc_spotlight_v1');
@@ -2210,7 +2462,7 @@
     }
 
     // ===========================================================
-    // 8. ADMISSIONS CHECKLIST, DATABASE SAVE & ADMIN VIEWER
+    // 8. STUDENT PROFILE FORM, LEVEL SWITCHER & DATABASE SYNC
     // ===========================================================
     const requirementsData = {
       basic: [
@@ -2229,7 +2481,7 @@
         'Grade 12 Report Card (SF9) / Form 137 or Honorable Dismissal (for Transferees)',
         'Certificate of Grades / Official Transcript of Records (for Transferees)',
         'Original PSA Birth Certificate & Certificate of Good Moral Character',
-        'Accomplished EMC Admission Pre-Registration Form'
+        'Accomplished EMC Student Profile & Pre-Registration Form'
       ]
     };
 
@@ -2253,14 +2505,66 @@
       lucide.createIcons();
     }
 
-    function openInquiryModal(selectedProgram = 'General Admission') {
-      const select = document.getElementById('inqProgram');
-      for (let i = 0; i < select.options.length; i++) {
-        if (select.options[i].value.includes(selectedProgram.split(' - ')[0])) {
-          select.selectedIndex = i;
-          break;
+    function setProfileLevel(level) {
+      document.getElementById('profileEducationLevel').value = level;
+      document.getElementById('profileLevelSubtitle').textContent = level;
+
+      const basicFields = document.getElementById('statusFieldsBasic');
+      const shsFields = document.getElementById('statusFieldsShs');
+      const collegeFields = document.getElementById('statusFieldsCollege');
+      const crossOpt = document.getElementById('crossEnrolleeOption');
+
+      basicFields.classList.add('hidden');
+      shsFields.classList.add('hidden');
+      collegeFields.classList.add('hidden');
+
+      document.querySelectorAll('.profile-lvl-tab').forEach(tab => {
+        tab.classList.remove('bg-emc-navy', 'text-white', 'border-emc-navy');
+        tab.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+      });
+
+      if (level === 'Elementary / Junior High School') {
+        basicFields.classList.remove('hidden');
+        crossOpt.classList.add('hidden');
+        const t = document.getElementById('lvlTab-basic');
+        t.classList.add('bg-emc-navy', 'text-white', 'border-emc-navy');
+        t.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+      } else if (level === 'Senior High School') {
+        shsFields.classList.remove('hidden');
+        crossOpt.classList.add('hidden');
+        const t = document.getElementById('lvlTab-shs');
+        t.classList.add('bg-emc-navy', 'text-white', 'border-emc-navy');
+        t.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+      } else {
+        collegeFields.classList.remove('hidden');
+        crossOpt.classList.remove('hidden');
+        const t = document.getElementById('lvlTab-college');
+        t.classList.add('bg-emc-navy', 'text-white', 'border-emc-navy');
+        t.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+      }
+    }
+
+    function openInquiryModal(selectedProgram = 'College') {
+      const upper = selectedProgram.toUpperCase();
+      if (upper.includes('ELEMENTARY') || upper.includes('JUNIOR HIGH') || upper.includes('GRADES 7') || upper.includes('KINDERGARTEN')) {
+        setProfileLevel('Elementary / Junior High School');
+      } else if (upper.includes('SHS') || upper.includes('SENIOR HIGH')) {
+        setProfileLevel('Senior High School');
+        const strandSel = document.getElementById('shsStrandSelect');
+        if (upper.includes('STEM')) strandSel.selectedIndex = 1;
+        else if (upper.includes('HUMSS')) strandSel.selectedIndex = 2;
+        else if (upper.includes('ABM')) strandSel.selectedIndex = 3;
+      } else {
+        setProfileLevel('College');
+        const courseSel = document.getElementById('collegeCourseSelect');
+        for (let i = 0; i < courseSel.options.length; i++) {
+          if (courseSel.options[i].value.includes(selectedProgram.split(' - ')[0])) {
+            courseSel.selectedIndex = i;
+            break;
+          }
         }
       }
+
       const modal = document.getElementById('inquiryModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -2292,19 +2596,97 @@
 
     document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      const level = document.getElementById('profileEducationLevel').value;
+      const statusRadio = document.querySelector('input[name="studentStatus"]:checked');
+      const studentStatus = statusRadio ? statusRadio.value : 'NEW STUDENT';
+
+      let gradeOrYear = '';
+      let programOrStrand = '';
+      let lrn = '';
+
+      if (level === 'Elementary / Junior High School') {
+        gradeOrYear = document.getElementById('basicGradeSelect').value;
+        lrn = document.getElementById('basicLrnInput').value.trim();
+        programOrStrand = gradeOrYear;
+        if (!gradeOrYear) {
+          showToast('Please select a Grade Level.');
+          return;
+        }
+      } else if (level === 'Senior High School') {
+        gradeOrYear = document.getElementById('shsGradeSelect').value;
+        lrn = document.getElementById('shsLrnInput').value.trim();
+        const track = document.getElementById('shsTrackSelect').value;
+        const strand = document.getElementById('shsStrandSelect').value;
+        programOrStrand = `${track} - ${strand}`;
+        if (!gradeOrYear || !strand) {
+          showToast('Please select Grade Level and Strand.');
+          return;
+        }
+      } else {
+        const course = document.getElementById('collegeCourseSelect').value;
+        gradeOrYear = document.getElementById('collegeMajorYearSelect').value;
+        programOrStrand = course;
+        if (!course) {
+          showToast('Please select a College Course.');
+          return;
+        }
+      }
+
       const submitBtn = e.target.querySelector('button[type="submit"]');
       const originalText = submitBtn.textContent;
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Saving to Database...';
+      submitBtn.textContent = 'Saving Student Profile...';
+
+      const lastName = document.getElementById('spLastName').value.trim();
+      const firstName = document.getElementById('spFirstName').value.trim();
+      const middleName = document.getElementById('spMiddleName').value.trim();
+      const extName = document.getElementById('spExtName').value.trim();
 
       const record = {
-        id: 'reg-' + Date.now(),
-        name: document.getElementById('inqName').value.trim(),
+        id: 'EMC-' + Date.now(),
+        submittedAt: new Date().toLocaleString('en-PH', { timeZone: 'Asia/Manila' }),
+        educationLevel: level,
+        studentStatus: studentStatus,
+        gradeOrYear: gradeOrYear,
+        programOrStrand: programOrStrand,
+        lrn: lrn,
+        lastName: lastName,
+        firstName: firstName,
+        middleName: middleName,
+        extName: extName,
+        name: `${lastName}, ${firstName} ${middleName} ${extName}`.replace(/\s+/g, ' ').trim(),
+        province: document.getElementById('spProvince').value,
+        municipality: document.getElementById('spMunicipality').value,
+        barangay: document.getElementById('spBarangay').value,
+        sitio: document.getElementById('spSitio').value.trim(),
+        zipCode: document.getElementById('spZipCode').value.trim(),
+        dob: document.getElementById('spDob').value,
+        pob: document.getElementById('spPob').value.trim(),
+        sex: document.getElementById('spSex').value,
+        civilStatus: document.getElementById('spCivilStatus').value,
+        religion: document.getElementById('spReligion').value.trim(),
+        citizenship: document.getElementById('spCitizenship').value.trim(),
         email: document.getElementById('inqEmail').value.trim(),
         phone: document.getElementById('inqPhone').value.trim(),
-        program: document.getElementById('inqProgram').value,
-        classification: document.getElementById('inqType').value,
-        submittedAt: new Date().toLocaleString('en-PH', { timeZone: 'Asia/Manila' })
+        lastSchool: document.getElementById('spLastSchool').value.trim(),
+        lastSchoolAddress: document.getElementById('spLastSchoolAddress').value.trim(),
+        yearGraduated: document.getElementById('spYearGraduated').value.trim(),
+        fatherName: document.getElementById('spFatherName').value.trim(),
+        fatherOccupation: document.getElementById('spFatherOccupation').value.trim(),
+        fatherContact: document.getElementById('spFatherContact').value.trim(),
+        motherName: document.getElementById('spMotherName').value.trim(),
+        motherOccupation: document.getElementById('spMotherOccupation').value.trim(),
+        motherContact: document.getElementById('spMotherContact').value.trim(),
+        guardianName: document.getElementById('spGuardianName').value.trim(),
+        guardianRelation: document.getElementById('spGuardianRelation').value.trim(),
+        guardianContact: document.getElementById('spGuardianContact').value.trim(),
+        emergencyName: document.getElementById('spEmergencyName').value.trim(),
+        emergencyRelation: document.getElementById('spEmergencyRelation').value.trim(),
+        emergencyAddress: document.getElementById('spEmergencyAddress').value.trim(),
+        emergencyPhone: document.getElementById('spEmergencyPhone').value.trim(),
+        program: `${level} • ${programOrStrand}`,
+        classification: studentStatus
       };
 
       saveLocalRegistration(record);
@@ -2320,7 +2702,8 @@
         }
         closeInquiryModal();
         e.target.reset();
-        showToast(`Thank you, ${record.name}! Pre-registration for ${record.program} has been saved.`);
+        setProfileLevel('College');
+        showToast(`Student Profile submitted for ${record.name}!`);
       } catch (err) {
         closeInquiryModal();
         e.target.reset();
@@ -2337,7 +2720,7 @@
       const list = document.getElementById('registrationsList');
       const subtitle = document.getElementById('regSourceSubtitle');
 
-      list.innerHTML = `<p class="text-slate-500 text-center py-8">Loading pre-registration records...</p>`;
+      list.innerHTML = `<p class="text-slate-500 text-center py-8">Loading student profile records...</p>`;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
 
@@ -2349,23 +2732,27 @@
           subtitle.textContent = 'Live records from Google Sheets database';
         } catch (err) {
           records = getLocalRegistrations();
-          subtitle.textContent = 'Showing local browser backup (check Google Sheets deployment access)';
+          subtitle.textContent = 'Showing local browser backup';
         }
       } else {
         records = getLocalRegistrations();
-        subtitle.textContent = 'Local browser records (set GOOGLE_DB_URL for cloud Google Sheets sync)';
+        subtitle.textContent = 'Local browser records';
       }
 
       if (!records || !records.length) {
-        list.innerHTML = `<p class="text-slate-500 text-center py-8">Wala pang naka-submit na pre-registration.</p>`;
+        list.innerHTML = `<p class="text-slate-500 text-center py-8">Wala pang naka-submit na Student Profile.</p>`;
         return;
       }
 
       list.innerHTML = records.map(r => `
-        <div class="p-4 rounded-xl bg-emc-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-          <div class="font-bold text-emc-navy dark:text-white">${r.name} <span class="text-xs font-normal text-emc-goldDark dark:text-emc-gold">• ${r.classification}</span></div>
-          <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${r.program}</div>
-          <div class="text-[11px] text-slate-500 mt-1">${r.email} | ${r.phone} | ${r.submittedAt}</div>
+        <div class="p-4 rounded-xl bg-emc-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-emc-navy dark:text-white">${r.name} <span class="text-xs font-semibold text-emc-goldDark dark:text-emc-gold">• ${r.classification || r.studentStatus}</span></div>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-emc-navy text-white">${r.educationLevel || 'Applicant'}</span>
+          </div>
+          <div class="text-xs font-medium text-slate-700 dark:text-slate-200">${r.program || r.programOrStrand} ${r.gradeOrYear ? '(' + r.gradeOrYear + ')' : ''}</div>
+          <div class="text-[11px] text-slate-500">${r.email} | ${r.phone} | Prev School: ${r.lastSchool || 'N/A'}</div>
+          <div class="text-[11px] text-slate-400">Submitted: ${r.submittedAt}</div>
         </div>
       `).join('');
       lucide.createIcons();
@@ -2378,7 +2765,7 @@
     }
 
     // ===========================================================
-    // 9. UTILITIES: TOAST, THEME, MOBILE MENU, REVEAL
+    // 9. UTILITIES
     // ===========================================================
     function showToast(message) {
       const container = document.getElementById('toastContainer');
@@ -2430,6 +2817,7 @@
       initCampusTour();
       initPortals();
       showReqTab('basic');
+      setProfileLevel('College');
       updateAdminUI();
       initScrollReveal();
       lucide.createIcons();

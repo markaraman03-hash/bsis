@@ -1,23 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eastern Mindoro College, Inc. | Bongabong, Oriental Mindoro</title>
-  
-  <!-- Editorial & Clean Academic Typography -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  
-  <!-- Tailwind CSS -->
+
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Tailwind Configuration -->
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -49,14 +43,14 @@
       overflow-x: hidden;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
-    .reveal {
+    .reveal.reveal-pending {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+      transform: translateY(16px);
     }
-    .reveal.revealed {
+    .reveal {
       opacity: 1;
       transform: translateY(0);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
     }
     .academic-card {
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
@@ -89,8 +83,8 @@
   <!-- ADMIN EDITING MODE FLOATING BAR -->
   <div id="adminBanner" class="hidden sticky top-0 z-50 bg-emc-navy text-white border-b-2 border-emc-gold shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emc-gold text-emc-navy font-bold">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emc-gold text-emc-navy font-bold shrink-0">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
         </span>
         <span class="text-xs sm:text-sm font-semibold tracking-wide">
@@ -121,10 +115,10 @@
   <!-- Top Institutional Utility Bar -->
   <div class="bg-emc-navy text-slate-300 text-xs border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center space-x-4">
-        <span class="flex items-center gap-1.5">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emc-gold"></i>
-          Bagong Bayan II, Bongabong, Oriental Mindoro
+      <div class="flex items-center space-x-3 sm:space-x-4 min-w-0">
+        <span class="flex items-center gap-1.5 truncate">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emc-gold shrink-0"></i>
+          <span class="truncate">Bagong Bayan II, Bongabong, Oriental Mindoro</span>
         </span>
         <span class="hidden md:inline text-slate-600">|</span>
         <span class="hidden md:flex items-center gap-1.5">
@@ -132,12 +126,12 @@
           admissions@emc.edu.ph • (043) 283-5120
         </span>
       </div>
-      <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-3 sm:space-x-4 shrink-0">
         <a href="#campus-tour" class="hover:text-emc-gold transition">Campus Tour</a>
         <span class="text-slate-600">|</span>
         <a href="#official-pages" class="hover:text-emc-gold transition">FB Pages</a>
-        <span class="text-slate-600">|</span>
-        <a href="#portals" class="hover:text-emc-gold transition">Student Portals</a>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <a href="#portals" class="hidden sm:inline hover:text-emc-gold transition">Portals</a>
         <span class="text-slate-600">|</span>
         <button id="topAdminBtn" onclick="handleAdminNavClick()" class="inline-flex items-center gap-1.5 text-emc-goldSoft hover:text-emc-gold font-semibold transition">
           <i data-lucide="lock" class="w-3.5 h-3.5 text-emc-gold"></i>
@@ -150,29 +144,27 @@
   <!-- Editorial Sticky Navigation -->
   <header class="sticky top-0 z-40 bg-emc-ivory/95 dark:bg-emc-navy/95 backdrop-blur-md border-b border-slate-200/90 dark:border-white/10 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- Editable School Crest & Identity -->
-        <div class="flex items-center gap-3.5 relative group">
-          <a href="#home" class="flex items-center gap-3.5">
-            <div id="navLogoContainer" class="w-12 h-12 rounded-xl bg-emc-navy border border-emc-gold/70 flex items-center justify-center overflow-hidden shadow-sm shrink-0"></div>
-            <div>
-              <span id="navSchoolTitle" class="block font-serif font-bold text-xl sm:text-2xl tracking-tight text-emc-navy dark:text-white leading-none">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+
+        <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+          <a href="#home" class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+            <div id="navLogoContainer" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emc-navy border border-emc-gold/70 flex items-center justify-center overflow-hidden shadow-sm shrink-0"></div>
+            <div class="min-w-0">
+              <span id="navSchoolTitle" class="block font-serif font-bold text-lg sm:text-2xl tracking-tight text-emc-navy dark:text-white leading-tight truncate">
                 Eastern Mindoro College, Inc.
               </span>
-              <span id="navSchoolSubtitle" class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-emc-goldDark dark:text-emc-gold mt-1">
+              <span id="navSchoolSubtitle" class="block text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-emc-goldDark dark:text-emc-gold mt-0.5 truncate">
                 • Est. 1945
               </span>
             </div>
           </a>
 
-          <button onclick="openLogoEditor()" class="admin-only hidden ml-1 px-2.5 py-1 rounded-lg bg-emc-gold text-emc-navy text-[11px] font-bold shadow hover:bg-amber-400 transition flex items-center gap-1" title="Change School Logo">
+          <button onclick="openLogoEditor()" class="admin-only hidden ml-1 px-2.5 py-1 rounded-lg bg-emc-gold text-emc-navy text-[11px] font-bold shadow hover:bg-amber-400 transition flex items-center gap-1 shrink-0" title="Change School Logo">
             <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-            <span>Edit Logo</span>
+            <span class="hidden sm:inline">Edit Logo</span>
           </button>
         </div>
 
-        <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center space-x-7 text-sm font-semibold">
           <a href="#home" class="text-slate-700 dark:text-slate-200 hover:text-emc-goldDark dark:hover:text-emc-gold transition">Home</a>
           <a href="#programs" class="text-slate-700 dark:text-slate-200 hover:text-emc-goldDark dark:hover:text-emc-gold transition">Departments</a>
@@ -182,9 +174,8 @@
           <a href="#admissions" class="text-slate-700 dark:text-slate-200 hover:text-emc-goldDark dark:hover:text-emc-gold transition">Admissions</a>
         </nav>
 
-        <!-- Actions -->
-        <div class="flex items-center gap-2.5">
-          <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl border border-slate-300/80 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-emc-gold hover:border-emc-gold transition">
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2 sm:p-2.5 rounded-xl border border-slate-300/80 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-emc-gold hover:border-emc-gold transition">
             <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           </button>
@@ -194,14 +185,13 @@
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </button>
 
-          <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white">
+          <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="lg:hidden p-2 sm:p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden bg-emc-ivory dark:bg-emc-navy border-t border-slate-200 dark:border-white/10 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
       <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-emc-stone dark:hover:bg-slate-800">Home</a>
       <a href="#programs" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold hover:bg-emc-stone dark:hover:bg-slate-800">Academic Departments</a>
@@ -222,9 +212,9 @@
 
   <!-- Notice Bar -->
   <div class="bg-emc-stone dark:bg-slate-900 border-b border-slate-200/80 dark:border-white/10 py-2.5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 text-emc-navy dark:text-slate-200 font-medium">
-        <span class="px-2 py-0.5 rounded bg-emc-navy text-emc-gold font-bold uppercase tracking-wider text-[10px]">Admissions Notice</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
+      <div class="flex items-start sm:items-center gap-2 text-emc-navy dark:text-slate-200 font-medium">
+        <span class="px-2 py-0.5 rounded bg-emc-navy text-emc-gold font-bold uppercase tracking-wider text-[10px] shrink-0 mt-0.5 sm:mt-0">Admissions Notice</span>
         <span>Enrollment for Academic Year 2026–2027 is ongoing for Elementary, JHS, SHS, and College Programs.</span>
       </div>
       <a href="#admissions" class="text-emc-goldDark dark:text-emc-gold font-bold hover:underline shrink-0">View Requirements →</a>
@@ -232,47 +222,47 @@
   </div>
 
   <!-- EDITORIAL HERO SECTION -->
-  <section id="home" class="py-14 sm:py-20 lg:py-24 border-b border-slate-200/80 dark:border-white/10">
+  <section id="home" class="py-12 sm:py-20 lg:py-24 border-b border-slate-200/80 dark:border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emc-goldDark dark:text-emc-gold">
-            <span class="w-8 h-[1.5px] bg-emc-gold"></span>
+      <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
+
+        <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-emc-goldDark dark:text-emc-gold">
+            <span class="w-7 h-[1.5px] bg-emc-gold shrink-0"></span>
             <span>Bongabong, Oriental Mindoro • Since 1945</span>
           </div>
 
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-emc-navy dark:text-white leading-[1.12] tracking-tight">
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.5rem] font-bold text-emc-navy dark:text-white leading-[1.12] tracking-tight">
             Cultivating Character, Scholarship, and Service for Mindoro.
           </h1>
 
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+          <p class="text-sm sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
             Eastern Mindoro College, Inc. provides an enduring academic foundation from <strong class="text-emc-navy dark:text-white font-semibold">Elementary, Junior High, and Senior High School</strong> to accredited <strong class="text-emc-navy dark:text-white font-semibold">Baccalaureate Degree Programs</strong>.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#programs" class="px-6 py-3.5 rounded-xl bg-emc-navy hover:bg-emc-royal text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm transition shadow-sm flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#programs" class="w-full sm:w-auto justify-center px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-emc-navy hover:bg-emc-royal text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-sm transition shadow-sm flex items-center gap-2">
               <span>Explore Academic Departments</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
-            <a href="#campus-tour" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-emc-gold text-emc-navy dark:text-white font-bold text-sm transition flex items-center gap-2">
+            <a href="#campus-tour" class="w-full sm:w-auto justify-center px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-emc-gold text-emc-navy dark:text-white font-bold text-sm transition flex items-center gap-2">
               <i data-lucide="camera" class="w-4 h-4 text-emc-goldDark dark:text-emc-gold"></i>
               <span>Virtual Campus Tour</span>
             </a>
           </div>
 
-          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200 dark:border-white/10">
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 sm:pt-8 border-t border-slate-200 dark:border-white/10">
             <div>
-              <div class="font-serif text-3xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold">80+</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Years of Educational Heritage</div>
+              <div class="font-serif text-2xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold">80+</div>
+              <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Years of Educational Heritage</div>
             </div>
             <div>
-              <div class="font-serif text-3xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold">K–12 & College</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Complete Academic Ladder</div>
+              <div class="font-serif text-xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold leading-tight">K–12 & College</div>
+              <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Complete Academic Ladder</div>
             </div>
             <div>
-              <div class="font-serif text-3xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold">CHED & DepEd</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Recognized Programs</div>
+              <div class="font-serif text-xl sm:text-4xl font-bold text-emc-navy dark:text-emc-gold leading-tight">CHED & DepEd</div>
+              <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Recognized Programs</div>
             </div>
           </div>
         </div>
@@ -280,10 +270,10 @@
         <div class="lg:col-span-6">
           <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 shadow-xl">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
-              <img 
+              <img
                 id="heroFeaturedImg"
                 src="images/admin.webp"
-                alt="Eastern Mindoro College Main Campus Facade" 
+                alt="Eastern Mindoro College Main Campus Facade"
                 class="w-full h-full object-cover"
               />
               <button onclick="openSpotlightEditor()" class="admin-only hidden absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-lg bg-emc-gold text-emc-navy hover:bg-amber-400 font-bold text-xs shadow-lg flex items-center gap-1.5 transition">
@@ -291,10 +281,10 @@
                 <span>Edit Spotlight</span>
               </button>
             </div>
-            <div class="p-5 sm:p-6 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-100 dark:border-white/10">
-              <div>
+            <div class="p-4 sm:p-6 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100 dark:border-white/10">
+              <div class="min-w-0">
                 <div id="spotlightLabel" class="text-[11px] font-bold uppercase tracking-wider text-emc-goldDark dark:text-emc-gold">Campus Spotlight</div>
-                <div id="spotlightTitle" class="font-serif font-bold text-lg text-emc-navy dark:text-white">EMC Main Academic & Administration Grounds</div>
+                <div id="spotlightTitle" class="font-serif font-bold text-lg text-emc-navy dark:text-white leading-snug">EMC Main Academic & Administration Grounds</div>
               </div>
               <a id="spotlightLink" href="#campus-tour" class="shrink-0 text-xs font-bold text-emc-navy dark:text-emc-gold hover:underline flex items-center gap-1">
                 <span id="spotlightLinkText">Tour All Facilities</span>
@@ -309,10 +299,10 @@
   </section>
 
   <!-- ACADEMIC DEPARTMENTS & PROGRAMS -->
-  <section id="programs" class="py-20 lg:py-28">
+  <section id="programs" class="py-16 sm:py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-slate-200 dark:border-white/10 reveal">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-slate-200 dark:border-white/10 reveal">
         <div class="max-w-2xl space-y-2.5">
           <div class="text-xs font-bold uppercase tracking-[0.2em] text-emc-goldDark dark:text-emc-gold">
             Academic Departments
@@ -326,33 +316,33 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2" id="programTabs">
-          <button data-filter="all" class="program-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy transition">
+          <button data-filter="all" class="program-tab active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy transition">
             All Programs
           </button>
-          <button data-filter="elementary" class="program-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
+          <button data-filter="elementary" class="program-tab px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
             Elementary
           </button>
-          <button data-filter="jhs" class="program-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
+          <button data-filter="jhs" class="program-tab px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
             Junior High
           </button>
-          <button data-filter="shs" class="program-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
+          <button data-filter="shs" class="program-tab px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
             Senior High
           </button>
-          <button data-filter="college" class="program-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
+          <button data-filter="college" class="program-tab px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emc-gold transition">
             College
           </button>
         </div>
       </div>
 
-      <div id="programsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12"></div>
+      <div id="programsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-10 sm:mt-12"></div>
     </div>
   </section>
 
   <!-- INTERACTIVE & EDITABLE CAMPUS TOUR SECTION -->
-  <section id="campus-tour" class="py-20 lg:py-28 bg-emc-stone/70 dark:bg-slate-900/60 border-y border-slate-200/90 dark:border-white/10">
+  <section id="campus-tour" class="py-16 sm:py-20 lg:py-28 bg-emc-stone/70 dark:bg-slate-900/60 border-y border-slate-200/90 dark:border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12 reveal">
         <div class="max-w-2xl space-y-2.5">
           <div class="text-xs font-bold uppercase tracking-[0.2em] text-emc-goldDark dark:text-emc-gold">
             Campus Tour & Facilities
@@ -371,16 +361,16 @@
         </button>
       </div>
 
-      <div id="featuredTourViewer" class="mb-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 overflow-hidden shadow-lg reveal"></div>
-      <div id="campusTourGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="featuredTourViewer" class="mb-8 sm:mb-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 overflow-hidden shadow-lg reveal"></div>
+      <div id="campusTourGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
     </div>
   </section>
 
   <!-- AUTHORIZED EMC FACEBOOK PAGES DIRECTORY -->
-  <section id="official-pages" class="py-20 lg:py-28">
+  <section id="official-pages" class="py-16 sm:py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-slate-200 dark:border-white/10 reveal">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-slate-200 dark:border-white/10 reveal">
         <div class="max-w-2xl space-y-2.5">
           <div class="text-xs font-bold uppercase tracking-[0.2em] text-emc-goldDark dark:text-emc-gold">
             Verified Social Channels
@@ -394,23 +384,21 @@
         </div>
 
         <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <i data-lucide="shield-check" class="w-4 h-4 text-emc-goldDark dark:text-emc-gold"></i>
+          <i data-lucide="shield-check" class="w-4 h-4 text-emc-goldDark dark:text-emc-gold shrink-0"></i>
           <span>Admin Mode auto-fetches FB page profile photo on link save</span>
         </div>
       </div>
 
-      <!-- 1. MAIN PAGE OF EMC -->
-      <div id="fbMainPageContainer" class="mt-10 reveal"></div>
+      <div id="fbMainPageContainer" class="mt-8 sm:mt-10 reveal"></div>
 
-      <!-- 2. UNIFIED COLLEGE CLUSTER (EMC COLLEGE DEPT, BSIS, CRIM, BSBA, EDUC, PUBLICATION COLLEGE) -->
-      <div class="mt-10 rounded-3xl bg-emc-stone/75 dark:bg-slate-900/75 border-2 border-emc-gold/45 p-6 sm:p-8 lg:p-10 shadow-sm reveal">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-300/70 dark:border-white/10">
+      <div class="mt-8 sm:mt-10 rounded-2xl sm:rounded-3xl bg-emc-stone/75 dark:bg-slate-900/75 border-2 border-emc-gold/45 p-4 sm:p-8 lg:p-10 shadow-sm reveal">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 mb-6 sm:mb-8 border-b border-slate-300/70 dark:border-white/10">
           <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emc-navy text-emc-gold text-[11px] font-bold uppercase tracking-wider mb-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emc-navy text-emc-gold text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-2">
               <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
               Unified Higher Education Group
             </span>
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emc-navy dark:text-white">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emc-navy dark:text-white leading-snug">
               College Department, Courses & College Publication Pages
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -418,30 +406,29 @@
             </p>
           </div>
         </div>
-        <div id="fbCollegeClusterGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="fbCollegeClusterGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
       </div>
 
-      <!-- 3. HIGH SCHOOL, ELEMENTARY, PUBLICATION HS & SBO PAGES -->
-      <div class="mt-10 reveal">
-        <div class="mb-6">
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emc-navy dark:text-white">
+      <div class="mt-8 sm:mt-10 reveal">
+        <div class="mb-5 sm:mb-6">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emc-navy dark:text-white leading-snug">
             High School, Elementary, HS Publication & SBO Pages
           </h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
             Basic education departments, Senior/Junior High publication page, and Supreme Student Government / SBO channel.
           </p>
         </div>
-        <div id="fbBasicAndOrgsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        <div id="fbBasicAndOrgsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
       </div>
 
     </div>
   </section>
 
   <!-- EMC DIGITAL PORTALS HUB -->
-  <section id="portals" class="py-20 lg:py-28 bg-emc-navy text-white">
+  <section id="portals" class="py-16 sm:py-20 lg:py-28 bg-emc-navy text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 reveal">
         <div class="space-y-2.5 max-w-2xl">
           <div class="text-xs font-bold uppercase tracking-[0.2em] text-emc-gold">
             Institutional Systems
@@ -468,23 +455,23 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2 mb-8">
-        <button onclick="filterPortals('all')" class="portal-filter active px-4 py-1.5 rounded-lg text-xs font-bold bg-emc-gold text-emc-navy transition">All Portals</button>
-        <button onclick="filterPortals('Students')" class="portal-filter px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Students</button>
-        <button onclick="filterPortals('Academics')" class="portal-filter px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Academics & LMS</button>
-        <button onclick="filterPortals('Finance & Admin')" class="portal-filter px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Finance & Admin</button>
-        <button onclick="filterPortals('Admissions')" class="portal-filter px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Admissions</button>
+        <button onclick="filterPortals('all')" class="portal-filter active px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-bold bg-emc-gold text-emc-navy transition">All Portals</button>
+        <button onclick="filterPortals('Students')" class="portal-filter px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Students</button>
+        <button onclick="filterPortals('Academics')" class="portal-filter px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Academics & LMS</button>
+        <button onclick="filterPortals('Finance & Admin')" class="portal-filter px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Finance & Admin</button>
+        <button onclick="filterPortals('Admissions')" class="portal-filter px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Admissions</button>
       </div>
 
-      <div id="portalsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="portalsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
     </div>
   </section>
 
   <!-- ADMISSIONS & PRE-REGISTRATION -->
-  <section id="admissions" class="py-20 lg:py-28">
+  <section id="admissions" class="py-16 sm:py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-8 sm:p-12 lg:p-14 shadow-sm reveal">
-        <div class="grid lg:grid-cols-12 gap-10 items-start">
-          
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-5 sm:p-10 lg:p-14 shadow-sm reveal">
+        <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+
           <div class="lg:col-span-7 space-y-5">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-emc-goldDark dark:text-emc-gold">
               Admissions & Enrollment
@@ -498,23 +485,23 @@
 
             <div class="pt-2">
               <div class="flex flex-wrap gap-2 mb-4">
-                <button onclick="showReqTab('basic')" id="reqBtn-basic" class="req-tab px-4 py-2 rounded-xl text-xs font-bold bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy transition">
+                <button onclick="showReqTab('basic')" id="reqBtn-basic" class="req-tab px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy transition">
                   Elementary & JHS
                 </button>
-                <button onclick="showReqTab('shs')" id="reqBtn-shs" class="req-tab px-4 py-2 rounded-xl text-xs font-semibold bg-emc-stone dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+                <button onclick="showReqTab('shs')" id="reqBtn-shs" class="req-tab px-3.5 sm:px-4 py-2 rounded-xl text-xs font-semibold bg-emc-stone dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
                   Senior High School
                 </button>
-                <button onclick="showReqTab('college')" id="reqBtn-college" class="req-tab px-4 py-2 rounded-xl text-xs font-semibold bg-emc-stone dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+                <button onclick="showReqTab('college')" id="reqBtn-college" class="req-tab px-3.5 sm:px-4 py-2 rounded-xl text-xs font-semibold bg-emc-stone dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
                   College Freshmen / Transferees
                 </button>
               </div>
 
-              <div id="reqContent" class="p-5 rounded-xl bg-emc-ivory dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-3"></div>
+              <div id="reqContent" class="p-4 sm:p-5 rounded-xl bg-emc-ivory dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-3"></div>
             </div>
           </div>
 
           <div class="lg:col-span-5">
-            <div class="rounded-2xl bg-emc-navy text-white p-7 sm:p-8 border border-emc-gold/40 space-y-5">
+            <div class="rounded-2xl bg-emc-navy text-white p-6 sm:p-8 border border-emc-gold/40 space-y-5">
               <h3 class="font-serif font-bold text-2xl text-white">Online Student Profile & Pre-Registration</h3>
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Select your academic level below to open the official Student Profile registration form for Academic Year 2026–2027.
@@ -549,10 +536,10 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-emc-navyDeep text-slate-300 border-t border-white/10 pt-16 pb-10">
+  <footer class="bg-emc-navyDeep text-slate-300 border-t border-white/10 pt-14 sm:pt-16 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-        
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-12 border-b border-white/10">
+
         <div class="space-y-4">
           <div class="flex items-center gap-3">
             <div id="footerLogoContainer" class="w-10 h-10 rounded-xl bg-emc-navy border border-emc-gold/70 flex items-center justify-center overflow-hidden shrink-0"></div>
@@ -567,7 +554,7 @@
         </div>
 
         <div>
-          <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4 text-emc-gold">Departments</h4>
+          <h4 class="font-bold text-xs uppercase tracking-wider mb-4 text-emc-gold">Departments</h4>
           <ul class="space-y-2 text-xs">
             <li><a href="#programs" onclick="selectProgramTab('elementary')" class="hover:text-emc-gold transition">Elementary Department (K–6)</a></li>
             <li><a href="#programs" onclick="selectProgramTab('jhs')" class="hover:text-emc-gold transition">Junior High School (Grades 7–10)</a></li>
@@ -579,7 +566,7 @@
         </div>
 
         <div>
-          <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4 text-emc-gold">Campus & Portals</h4>
+          <h4 class="font-bold text-xs uppercase tracking-wider mb-4 text-emc-gold">Campus & Portals</h4>
           <ul class="space-y-2 text-xs">
             <li><a href="#campus-tour" class="hover:text-emc-gold transition">School Administration Building</a></li>
             <li><a href="#campus-tour" class="hover:text-emc-gold transition">Main Academic Library</a></li>
@@ -595,7 +582,7 @@
         </div>
 
         <div>
-          <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4 text-emc-gold">Contact Information</h4>
+          <h4 class="font-bold text-xs uppercase tracking-wider mb-4 text-emc-gold">Contact Information</h4>
           <ul class="space-y-2.5 text-xs">
             <li class="flex items-start gap-2">
               <i data-lucide="map-pin" class="w-4 h-4 text-emc-gold shrink-0 mt-0.5"></i>
@@ -1043,7 +1030,7 @@
   <!-- MODAL G: STUDENT PROFILE PRE-REGISTRATION -->
   <div id="inquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-emc-navyDeep/85 backdrop-blur-sm">
     <div class="bg-[#F8F9FA] dark:bg-slate-900 border border-slate-300 dark:border-emc-gold/40 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
-      
+
       <div class="bg-emc-navy px-5 py-3.5 text-white flex items-center justify-between border-b border-emc-gold/30 shrink-0">
         <div class="flex items-center gap-2">
           <i data-lucide="file-text" class="w-4 h-4 text-emc-gold"></i>
@@ -1055,7 +1042,7 @@
       </div>
 
       <div class="overflow-y-auto p-4 sm:p-8 space-y-6">
-        
+
         <div class="text-center space-y-2">
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white uppercase">
             STUDENT PROFILE
@@ -1087,7 +1074,7 @@
             </div>
             <div class="p-4 sm:p-6">
               <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 sm:p-5 space-y-4">
-                
+
                 <div class="space-y-2 text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-300">
                   <label class="flex items-center gap-2.5 cursor-pointer">
                     <input type="radio" name="studentStatus" value="NEW STUDENT" checked class="w-4 h-4 accent-emerald-700" />
@@ -1197,7 +1184,7 @@
             </div>
             <div class="p-4 sm:p-6">
               <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4 sm:p-5 space-y-4">
-                
+
                 <div class="grid sm:grid-cols-2 gap-3.5">
                   <div>
                     <label class="block text-xs font-bold text-emerald-900 dark:text-slate-200 mb-1">Last Name: <span class="text-rose-600">*</span></label>
@@ -1468,19 +1455,11 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- JAVASCRIPT APPLICATION LOGIC -->
   <script>
-    // GOOGLE APPS SCRIPT WEB APP URL (DEDICATED MULTI-TAB SYNC)
     const GOOGLE_DB_URL = "https://script.google.com/macros/s/AKfycbw71ZsHhgOg0Op96D-Mkzq5G9aTvPUqgya479bsxH0CNFnfhL4SRIuRMvRH5pRTrJA6/exec";
 
-    // ===========================================================
-    // 0. DEDICATED GOOGLE SHEETS MULTI-TAB SYNC LAYER
-    // Tabs: PreRegistrations, SiteBranding, CampusSpotlight,
-    //       AcademicPrograms, CampusTour, OfficialFacebookPages, DigitalPortals
-    // ===========================================================
     function hasConfiguredGoogleDb() {
       return Boolean(GOOGLE_DB_URL) && !GOOGLE_DB_URL.includes('PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE');
     }
@@ -1567,9 +1546,6 @@
       }
     }
 
-    // ===========================================================
-    // 1. CLIENT-SIDE IMAGE COMPRESSION
-    // ===========================================================
     function compressImageFile(file, maxWidth = 960, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1597,9 +1573,6 @@
       });
     }
 
-    // ===========================================================
-    // 2. ADMIN AUTHENTICATION & EDIT MODE STATE
-    // ===========================================================
     let isAdmin = sessionStorage.getItem('emc_admin_authenticated') === 'true';
 
     function updateAdminUI() {
@@ -1674,9 +1647,6 @@
       showToast('Exited Admin Editing Mode.');
     }
 
-    // ===========================================================
-    // 3. EDITABLE SCHOOL LOGO & BRANDING (Tab: SiteBranding)
-    // ===========================================================
     const defaultCrestSVG = `
       <svg class="w-7 h-7 text-emc-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z" fill="rgba(197,155,39,0.18)"/>
@@ -1785,9 +1755,6 @@
       showToast('Restored default EMC institutional crest.');
     }
 
-    // ===========================================================
-    // 3B. EDITABLE CAMPUS SPOTLIGHT (Tab: CampusSpotlight)
-    // ===========================================================
     const defaultSpotlight = {
       image: 'images/admin.webp',
       label: 'Campus Spotlight',
@@ -1899,9 +1866,6 @@
       showToast('Saved & synced Campus Spotlight to CampusSpotlight sheet.');
     });
 
-    // ===========================================================
-    // 4. EDITABLE DEPARTMENTS & PROGRAMS (Tab: AcademicPrograms)
-    // ===========================================================
     const defaultPrograms = [
       {
         id: 'bsis',
@@ -2086,7 +2050,7 @@
               ` : ''}
             </div>
 
-            <div class="p-6">
+            <div class="p-5 sm:p-6">
               <div class="text-[11px] font-bold uppercase tracking-wider text-emc-goldDark dark:text-emc-gold mb-1">
                 ${prog.levelLabel}
               </div>
@@ -2102,7 +2066,7 @@
             </div>
           </div>
 
-          <div class="px-6 py-4 bg-emc-ivory/60 dark:bg-slate-800/40 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-3">
+          <div class="px-5 sm:px-6 py-4 bg-emc-ivory/60 dark:bg-slate-800/40 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-3">
             <button onclick="openProgramModal('${prog.id}')" class="text-xs font-bold text-emc-navy dark:text-emc-gold hover:underline flex items-center gap-1">
               <span>Program Details</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -2228,9 +2192,6 @@
       modal.classList.remove('flex');
     }
 
-    // ===========================================================
-    // 5. EDITABLE INTERACTIVE CAMPUS TOUR (Tab: CampusTour)
-    // ===========================================================
     const defaultCampusFacilities = [
       {
         id: 'admin-bldg',
@@ -2311,7 +2272,7 @@
                 </button>
               ` : ''}
             </div>
-            <div class="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
+            <div class="lg:col-span-5 p-6 sm:p-9 flex flex-col justify-between">
               <div class="space-y-3">
                 <span class="inline-block px-3 py-1 rounded-lg bg-emc-stone dark:bg-slate-800 text-emc-goldDark dark:text-emc-gold text-xs font-bold uppercase tracking-wider">
                   ${active.zone}
@@ -2483,16 +2444,12 @@
       showToast('Campus tour stop removed & synced.');
     }
 
-    // ===========================================================
-    // 5B. AUTHORIZED EMC FACEBOOK PAGES & AUTO PROFILE PIC SYNC
-    //     (Tab: OfficialFacebookPages)
-    // ===========================================================
     const defaultFacebookPages = [
       {
         id: 'fb-main-emc',
         group: 'main',
         badge: 'Main Institutional Page',
-        title: 'Main Page ng EMC',
+        title: 'Eastern Mindoro College, Inc.',
         url: 'https://www.facebook.com',
         avatar: 'images/logo.jpg.jpg',
         customAvatar: '',
@@ -2502,7 +2459,7 @@
         id: 'fb-college-dept',
         group: 'college',
         badge: 'Higher Education',
-        title: 'EMC COLLEGE DEPT',
+        title: 'EMC College Department',
         url: 'https://www.facebook.com',
         avatar: 'images/logo.jpg.jpg',
         customAvatar: '',
@@ -2512,7 +2469,7 @@
         id: 'fb-bsis',
         group: 'college',
         badge: 'BSIS',
-        title: 'BSIS PAGE',
+        title: 'Information Systems Department',
         url: 'https://www.facebook.com',
         avatar: 'images/bsis.jpeg',
         customAvatar: '',
@@ -2522,7 +2479,7 @@
         id: 'fb-crim',
         group: 'college',
         badge: 'BSCRIM',
-        title: 'CRIM PAGE',
+        title: 'Criminology Department',
         url: 'https://www.facebook.com',
         avatar: 'images/crim.jpg',
         customAvatar: '',
@@ -2532,7 +2489,7 @@
         id: 'fb-bsba',
         group: 'college',
         badge: 'BSBA',
-        title: 'BSBA PAGE',
+        title: 'Business Administration Dept.',
         url: 'https://www.facebook.com',
         avatar: 'images/bsba.jpg',
         customAvatar: '',
@@ -2542,7 +2499,7 @@
         id: 'fb-educ',
         group: 'college',
         badge: 'Teacher Education',
-        title: 'EDUACTION PAGE',
+        title: 'Teacher Education Department',
         url: 'https://www.facebook.com',
         avatar: 'images/edu.jpg',
         customAvatar: '',
@@ -2552,7 +2509,7 @@
         id: 'fb-pub-college',
         group: 'college',
         badge: 'College Publication',
-        title: 'PUBLICATION PAGE COLLEGE',
+        title: 'College Student Publication',
         url: 'https://www.facebook.com',
         avatar: 'images/logo.jpg.jpg',
         customAvatar: '',
@@ -2562,7 +2519,7 @@
         id: 'fb-hs-dept',
         group: 'basic_orgs',
         badge: 'High School',
-        title: 'EMC HIGHSCHOOL DEPT',
+        title: 'EMC High School Department',
         url: 'https://www.facebook.com',
         avatar: 'images/jhs.jpg',
         customAvatar: '',
@@ -2572,7 +2529,7 @@
         id: 'fb-elem-dept',
         group: 'basic_orgs',
         badge: 'Elementary',
-        title: 'EMC ELEMENTARY DEPT',
+        title: 'EMC Elementary Department',
         url: 'https://www.facebook.com',
         avatar: 'images/elem.jpg',
         customAvatar: '',
@@ -2582,7 +2539,7 @@
         id: 'fb-pub-hs',
         group: 'basic_orgs',
         badge: 'HS Publication',
-        title: 'PUBLICATION PAGE HS',
+        title: 'High School Publication',
         url: 'https://www.facebook.com',
         avatar: 'images/jhs.jpg',
         customAvatar: '',
@@ -2592,7 +2549,7 @@
         id: 'fb-sbo',
         group: 'basic_orgs',
         badge: 'Student Body',
-        title: 'SBO PAGE',
+        title: 'Supreme Student / SBO Page',
         url: 'https://www.facebook.com',
         avatar: 'images/logo.jpg.jpg',
         customAvatar: '',
@@ -2661,33 +2618,33 @@
 
       if (isMain) {
         return `
-          <div class="rounded-3xl bg-emc-navy text-white border border-emc-gold/60 p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div class="flex items-center gap-5">
-              <img 
-                src="${avatarSrc}" 
-                alt="${page.title}" 
+          <div class="rounded-2xl sm:rounded-3xl bg-emc-navy text-white border border-emc-gold/60 p-5 sm:p-8 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div class="flex items-start sm:items-center gap-4 sm:gap-5 min-w-0 w-full">
+              <img
+                src="${avatarSrc}"
+                alt="${page.title}"
                 onerror="this.onerror=null;this.src='images/logo.jpg.jpg';"
-                class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-emc-gold bg-white/10 shrink-0 shadow-md"
+                class="w-16 h-16 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-emc-gold bg-white/10 shrink-0 shadow-md"
               />
-              <div class="space-y-1.5">
-                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emc-gold text-emc-navy text-[11px] font-bold uppercase tracking-wider">
-                  <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emc-gold text-emc-navy text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5 shrink-0"></i>
                   <span>${page.badge}</span>
                 </div>
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">${page.title}</h3>
-                <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">${page.desc}</p>
-                <div class="text-[11px] text-emc-goldSoft truncate max-w-md">${safeUrl}</div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight break-words">${page.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${page.desc}</p>
+                <div class="text-[11px] text-emc-goldSoft truncate">${safeUrl}</div>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0 w-full md:w-auto">
               ${isAdmin ? `
                 <button onclick="openFbPageEditor('${page.id}')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-emc-gold font-bold text-xs flex items-center gap-1.5 transition">
                   <i data-lucide="link" class="w-3.5 h-3.5"></i>
                   <span>Edit FB Link</span>
                 </button>
               ` : ''}
-              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow">
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto justify-center px-5 py-2.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow">
                 <span>Visit Facebook Page</span>
                 <i data-lucide="external-link" class="w-4 h-4"></i>
               </a>
@@ -2697,36 +2654,36 @@
       }
 
       return `
-        <article class="academic-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-white/10 p-5 flex flex-col justify-between shadow-sm">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <img 
-                  src="${avatarSrc}" 
-                  alt="${page.title}" 
+        <article class="academic-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-white/10 p-4 sm:p-5 flex flex-col justify-between shadow-sm min-w-0">
+          <div class="min-w-0">
+            <div class="flex items-start justify-between gap-2.5 mb-3.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  src="${avatarSrc}"
+                  alt="${page.title}"
                   onerror="this.onerror=null;this.src='images/logo.jpg.jpg';"
-                  class="w-14 h-14 rounded-full object-cover border-2 border-emc-gold bg-slate-100 dark:bg-slate-800 shrink-0"
+                  class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-emc-gold bg-slate-100 dark:bg-slate-800 shrink-0"
                 />
                 <div class="min-w-0">
                   <span class="inline-block px-2 py-0.5 rounded bg-emc-stone dark:bg-slate-800 text-emc-goldDark dark:text-emc-gold text-[10px] font-bold uppercase tracking-wider mb-1">
                     ${page.badge}
                   </span>
-                  <h4 class="font-serif font-bold text-lg text-emc-navy dark:text-white leading-snug truncate">${page.title}</h4>
+                  <h4 class="font-serif font-bold text-lg text-emc-navy dark:text-white leading-snug break-words">${page.title}</h4>
                 </div>
               </div>
               ${isAdmin ? `
                 <button onclick="openFbPageEditor('${page.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-emc-gold text-emc-navy hover:bg-amber-400 font-bold text-[11px] flex items-center gap-1 transition">
                   <i data-lucide="link" class="w-3 h-3"></i>
-                  <span>Edit FB Link</span>
+                  <span>Edit</span>
                 </button>
               ` : ''}
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${page.desc}</p>
           </div>
 
-          <div class="pt-4 mt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-400 truncate max-w-[155px]">${safeUrl}</span>
-            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-xs hover:opacity-90 transition">
+          <div class="pt-3.5 mt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-3 min-w-0">
+            <span class="text-[11px] text-slate-400 truncate flex-1 min-w-0">${safeUrl}</span>
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-emc-navy text-white dark:bg-emc-gold dark:text-emc-navy font-bold text-xs hover:opacity-90 transition">
               <span>Open Page</span>
               <i data-lucide="external-link" class="w-3 h-3"></i>
             </a>
@@ -2860,9 +2817,6 @@
       showToast(`Saved & synced "${fbPagesList[idx].title}" to OfficialFacebookPages sheet.`);
     });
 
-    // ===========================================================
-    // 6. DIGITAL PORTALS HUB (Tab: DigitalPortals)
-    // ===========================================================
     const defaultPortals = [
       {
         id: 'sis',
@@ -2956,9 +2910,9 @@
               <h3 class="font-bold text-lg text-white">${portal.name}</h3>
               <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${portal.desc}</p>
             </div>
-            <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between gap-2">
-              <span class="text-[11px] text-slate-400 truncate max-w-[170px]">${portal.url}</span>
-              <a href="${portal.url}" ${targetAttr} class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs transition">
+            <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between gap-2 min-w-0">
+              <span class="text-[11px] text-slate-400 truncate flex-1 min-w-0">${portal.url}</span>
+              <a href="${portal.url}" ${targetAttr} class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs transition">
                 <span>Open</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               </a>
@@ -3079,10 +3033,6 @@
       showToast('Reset to factory defaults & synced to Google Sheets.');
     }
 
-    // ===========================================================
-    // 8. STUDENT PROFILE FORM, LEVEL SWITCHER & DATABASE SYNC
-    //    (Tab: PreRegistrations)
-    // ===========================================================
     const requirementsData = {
       basic: [
         'Original PSA Birth Certificate (Photocopy & Original for verification)',
@@ -3379,9 +3329,6 @@
       modal.classList.remove('flex');
     }
 
-    // ===========================================================
-    // 9. UTILITIES
-    // ===========================================================
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
@@ -3417,12 +3364,25 @@
     }
 
     function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) return;
+      els.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          el.classList.add('reveal-pending');
+        }
+      });
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) entry.target.classList.add('revealed');
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            observer.unobserve(entry.target);
+          }
         });
-      }, { threshold: 0.1 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      }, { threshold: 0.04, rootMargin: '0px 0px 40px 0px' });
+      els.forEach(el => {
+        if (el.classList.contains('reveal-pending')) observer.observe(el);
+      });
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
@@ -3442,4 +3402,3 @@
   </script>
 </body>
 </html>
-Analyzing
